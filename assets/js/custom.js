@@ -1,5 +1,7 @@
 $(document).ready(function () {
 
+    var $wrapper = $('.ts-info-wrapper');
+    if (!$wrapper.length) return;
 
     $('.clients-logo-inner').slick({
         dots: false,
@@ -11,6 +13,10 @@ $(document).ready(function () {
         speed: 5000,
         cssEase: "linear",
         pauseOnHover: false,
+        infinite: false,
+        draggable: false,  
+        swipe: false,  
+
         responsive: [{
             breakpoint: 1024,
             settings: {
@@ -31,7 +37,66 @@ $(document).ready(function () {
         }]
     });
 
+    // for redirection in case study
+    $('.ts-info-wrapper .client-logo-wrap').on('click', function() {
+        if (window.innerWidth <= 1199) {
+            window.open($(this).data('link'), '_blank');
+        }
+    });
+  
+    /* ---------- desktop hover panel ---------- */
+    var desktopQuery = window.matchMedia('(min-width: 1200px)');
+    var hideTimer;
+    var $PanelSliderMain = $wrapper.find('.ts-info-slider');   
 
+    function closeAll() {
+        $wrapper.find('.ts-info-panel.is-active').removeClass('is-active');
+        $PanelSliderMain.removeClass('is-view');                
+    }
+
+    function openPanel(id) {
+        clearTimeout(hideTimer);
+        var $target = $wrapper.find('.ts-info-panel[data-panel-id="' + id + '"]');
+        if (!$target.length) return;
+        $wrapper.find('.ts-info-panel.is-active').not($target).removeClass('is-active');
+        $target.addClass('is-active');
+        $PanelSliderMain.addClass('is-view');                  
+    }
+
+    function scheduleClose() {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(closeAll, 150);   // lets the mouse travel from logo to panel
+    }
+
+    $wrapper
+        .on('mouseenter', '.client-logo-wrap', function () {
+            if (!desktopQuery.matches) return;
+            var id = $(this).attr('data-panel');
+            if (typeof id === 'undefined') {     // logo without a panel
+                scheduleClose();
+                return;
+            }
+            openPanel(id);
+        })
+        .on('mouseleave', '.client-logo-wrap', function () {
+            if (!desktopQuery.matches) return;
+            scheduleClose();
+        })
+        .on('mouseenter', '.ts-info-panel', function () {
+            clearTimeout(hideTimer);             // keep open while over the panel
+        })
+        .on('mouseleave', '.ts-info-panel', function () {
+            if (desktopQuery.matches) scheduleClose();
+        });
+
+    // Resizing out of desktop: make sure nothing stays open
+    var onChange = function () { if (!desktopQuery.matches) closeAll(); };
+    if (desktopQuery.addEventListener) {
+        desktopQuery.addEventListener('change', onChange);
+    } else {
+        desktopQuery.addListener(onChange);
+    }
+    // end
 
     $('.team-title-slider').slick({
         dots: false,
