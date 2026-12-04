@@ -1,105 +1,242 @@
 $(document).ready(function () {
 
-    var $wrapper = $('.ts-info-wrapper');
-    if (!$wrapper.length) return;
+    // Client logo slider 4 Dec 2026
+    $(function () {
+        if (!document.querySelector('.ts-info-wrapper')) return;
 
-    $('.clients-logo-inner').slick({
-        dots: false,
-        arrows: false,
-        autoplay: false,
-        variableWidth: true,
-        autoplaySpeed: 0,
-        // slidesToShow: 5,
-        speed: 5000,
-        cssEase: "linear",
-        pauseOnHover: false,
-        pauseOnFocus: false,  
-        focusOnSelect: false,
-        accessibility: false,
-        infinite: true,
-        draggable: false,  
-        swipe: false,  
+        var $wrapper = $('.ts-info-wrapper');
+        var $logoMain = $wrapper.find('.clients-logo-main');
+        var $logoInner = $wrapper.find('.clients-logo-inner');
+        var $PanelSliderMain = $wrapper.find('.ts-info-slider');
+        if (!$logoInner.length) return;
 
-        responsive: [{
-            breakpoint: 1024,
-            settings: {
-                slidesToShow: 4,
-                infinite: true,
-                dots: false
-            }
-        }, {
-            breakpoint: 991,
-            settings: {
-                slidesToShow: 3,
-            }
-        }, {
-            breakpoint: 480,
-            settings: {
-                slidesToShow: 2,
-            }
-        }]
-    });
+        var PX_PER_SEC = 80; // Constant speed (px per second)
+        var isDraggingLogo = false;
+        var rafId = null;
+        var lastTime = null;
+        var trackX = null;
 
-    // for redirection in case study
-    $('.ts-info-wrapper .client-logo-wrap').on('click', function() {
-        if (window.innerWidth <= 1199) {
-            window.open($(this).data('link'), '_blank');
-        }
-    });
-  
-    /* ---------- desktop hover panel ---------- */
-    var desktopQuery = window.matchMedia('(min-width: 1200px)');
-    var hideTimer;
-    var $PanelSliderMain = $wrapper.find('.ts-info-slider');   
+        var drag = {
+            active: false,
+            touchPending: false,
+            moved: false,
+            startX: 0,
+            startY: 0,
+            startTx: 0,
+            currentTx: 0
+        };
 
-    function closeAll() {
-        $wrapper.find('.ts-info-panel.is-active').removeClass('is-active');
-        $PanelSliderMain.removeClass('is-view');                
-    }
-
-    function openPanel(id) {
-        clearTimeout(hideTimer);
-        var $target = $wrapper.find('.ts-info-panel[data-panel-id="' + id + '"]');
-        if (!$target.length) return;
-        $wrapper.find('.ts-info-panel.is-active').not($target).removeClass('is-active');
-        $target.addClass('is-active');
-        $PanelSliderMain.addClass('is-view');                  
-    }
-
-    function scheduleClose() {
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(closeAll, 150);   // lets the mouse travel from logo to panel
-    }
-
-    $wrapper
-        .on('mouseenter', '.client-logo-wrap', function () {
-            if (!desktopQuery.matches) return;
-            var id = $(this).attr('data-panel');
-            if (typeof id === 'undefined') {     // logo without a panel
-                scheduleClose();
-                return;
-            }
-            openPanel(id);
-        })
-        .on('mouseleave', '.client-logo-wrap', function () {
-            if (!desktopQuery.matches) return;
-            scheduleClose();
-        })
-        .on('mouseenter', '.ts-info-panel', function () {
-            clearTimeout(hideTimer);             // keep open while over the panel
-        })
-        .on('mouseleave', '.ts-info-panel', function () {
-            if (desktopQuery.matches) scheduleClose();
+        $logoInner.slick({
+            dots: false,
+            arrows: false,
+            autoplay: false,
+            variableWidth: true,
+            speed: 300,
+            cssEase: 'linear',
+            infinite: true,
+            draggable: false,
+            swipe: false,
+            pauseOnHover: false,
+            accessibility: false,
+            responsive: [
+                { breakpoint: 1024, settings: { slidesToShow: 4, infinite: true, dots: false } },
+                { breakpoint: 991, settings: { slidesToShow: 3 } },
+                { breakpoint: 480, settings: { slidesToShow: 2 } }
+            ]
         });
 
-    // Resizing out of desktop: make sure nothing stays open
-    var onChange = function () { if (!desktopQuery.matches) closeAll(); };
-    if (desktopQuery.addEventListener) {
-        desktopQuery.addEventListener('change', onChange);
-    } else {
-        desktopQuery.addListener(onChange);
-    }
-    // end
+        function getTrack() {
+            if (!$logoInner.hasClass('slick-initialized')) return null;
+            var slick = $logoInner.slick('getSlick');
+            return slick.$slideTrack ? slick.$slideTrack[0] : null;
+        }
+
+        function getX(el) {
+            if (!el) return 0;
+            var tf = getComputedStyle(el).transform;
+            if (!tf || tf === 'none') return 0;
+            return typeof DOMMatrix !== 'undefined' ? new DOMMatrix(tf).m41 : (parseFloat(tf.split(',')[4]) || 0);
+        }
+
+        function setX(el, x) {
+            var slick = $logoInner.slick('getSlick');
+            var minLoop = slick.getLeft(slick.slideCount);
+            var maxLoop = slick.getLeft(0);
+            var loopWidth = maxLoop - minLoop;
+            if (loopWidth > 0) {
+                while (x > maxLoop) x -= loopWidth;
+                while (x < minLoop) x += loopWidth;
+            }
+            trackX = x;
+            el.style.transition = 'none';
+            el.style.transform = 'translate3d(' + x + 'px, 0px, 0px)';
+        }
+
+        function pauseSlider() {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+            lastTime = null;
+            var el = getTrack();
+            if (el) setX(el, trackX !== null ? trackX : getX(el));
+        }
+
+        function playSlider() {
+            if (drag.active) return;
+            var el = getTrack();
+            if (!el) return;
+            if (trackX === null) trackX = getX(el);
+            cancelAnimationFrame(rafId);
+            lastTime = null;
+
+            function step(now) {
+                if (drag.active) return;
+                var currentEl = getTrack();
+                if (!currentEl) return;
+                if (lastTime === null) lastTime = now;
+                var dt = Math.min((now - lastTime) / 1000, 0.1);
+                lastTime = now;
+                setX(currentEl, trackX - PX_PER_SEC * dt);
+                rafId = requestAnimationFrame(step);
+            }
+            rafId = requestAnimationFrame(step);
+        }
+
+        function startDrag(x, y) {
+            pauseSlider();
+            drag.active = true;
+            drag.moved = false;
+            drag.startX = x;
+            drag.startY = y;
+            drag.startTx = trackX || 0;
+            drag.currentTx = drag.startTx;
+            isDraggingLogo = false;
+            $logoMain.addClass('is-grabbing');
+        }
+
+        function moveDrag(x) {
+            var dx = x - drag.startX;
+            if (Math.abs(dx) > 4) {
+                drag.moved = true;
+                isDraggingLogo = true;
+                closeAll();
+            }
+            var el = getTrack();
+            if (!el) return;
+            drag.currentTx = drag.startTx + dx;
+            setX(el, drag.currentTx);
+        }
+
+        function stopDrag() {
+            drag.touchPending = false;
+            if (!drag.active) return;
+            drag.active = false;
+            $logoMain.removeClass('is-grabbing');
+            trackX = drag.currentTx;
+            if (!$logoInner.is(':hover') && !$PanelSliderMain.hasClass('is-view')) playSlider();
+            setTimeout(function () {
+                drag.moved = false;
+                isDraggingLogo = false;
+            }, 250);
+        }
+
+        // Hover & drag events (scoped to $logoInner / $wrapper)
+        $logoInner
+            .on('mouseenter.ts', function () { if (!drag.active) pauseSlider(); })
+            .on('mouseleave.ts', function () { if (!drag.active && !$PanelSliderMain.hasClass('is-view')) playSlider(); })
+            .on('mousedown.ts', function (e) {
+                if (e.button !== 0 || !getTrack()) return;
+                e.preventDefault();
+                startDrag(e.clientX, e.clientY);
+            })
+            .on('touchstart.ts', function (e) {
+                var t = e.originalEvent && e.originalEvent.touches;
+                if (!t || t.length !== 1 || !getTrack()) return;
+                drag.touchPending = true;
+                drag.moved = false;
+                drag.startX = t[0].clientX;
+                drag.startY = t[0].clientY;
+            })
+            .on('touchmove.ts', function (e) {
+                var t = e.originalEvent && e.originalEvent.touches;
+                if (!t || t.length !== 1) return;
+                var cx = t[0].clientX;
+                var cy = t[0].clientY;
+                if (drag.touchPending && !drag.active) {
+                    if (Math.abs(cy - drag.startY) > Math.abs(cx - drag.startX) && Math.abs(cy - drag.startY) > 5) {
+                        drag.touchPending = false;
+                        return;
+                    }
+                    if (Math.abs(cx - drag.startX) > 5) {
+                        drag.touchPending = false;
+                        startDrag(drag.startX, drag.startY);
+                    }
+                }
+                if (drag.active) {
+                    e.preventDefault();
+                    moveDrag(cx);
+                }
+            })
+            .on('touchend.ts touchcancel.ts', stopDrag);
+
+        $(window)
+            .off('mousemove.ts mouseup.ts blur.ts')
+            .on('mousemove.ts', function (e) { if (drag.active) moveDrag(e.clientX); })
+            .on('mouseup.ts blur.ts', stopDrag);
+
+        $wrapper.on('click.ts', '.client-logo-wrap', function (e) {
+            if (drag.moved || isDraggingLogo) {
+                e.preventDefault();
+                drag.moved = false;
+                return;
+            }
+            if (window.innerWidth <= 1199 && $(this).data('link')) {
+                window.open($(this).data('link'), '_blank');
+            }
+        });
+
+        // Desktop hover panel
+        var desktopQuery = window.matchMedia('(min-width: 1200px)');
+        var hideTimer;
+
+        function closeAll() {
+            $wrapper.find('.ts-info-panel.is-active').removeClass('is-active');
+            $PanelSliderMain.removeClass('is-view');
+            if (!drag.active && !$logoInner.is(':hover')) playSlider();
+        }
+
+        function openPanel(id) {
+            if (drag.active) return;
+            clearTimeout(hideTimer);
+            var $target = $wrapper.find('.ts-info-panel[data-panel-id="' + id + '"]');
+            if (!$target.length) return;
+            $wrapper.find('.ts-info-panel.is-active').not($target).removeClass('is-active');
+            $target.addClass('is-active');
+            $PanelSliderMain.addClass('is-view');
+            pauseSlider();
+        }
+
+        function scheduleClose() {
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(closeAll, 150);
+        }
+
+        $wrapper
+            .on('mouseenter.ts', '.client-logo-wrap', function () {
+                if (!desktopQuery.matches) return;
+                var id = $(this).attr('data-panel');
+                if (typeof id === 'undefined') scheduleClose();
+                else openPanel(id);
+            })
+            .on('mouseleave.ts', '.client-logo-wrap', function () { if (desktopQuery.matches) scheduleClose(); })
+            .on('mouseenter.ts', '.ts-info-panel', function () { clearTimeout(hideTimer); })
+            .on('mouseleave.ts', '.ts-info-panel', function () { if (desktopQuery.matches) scheduleClose(); });
+
+        if (desktopQuery.addEventListener) {
+            desktopQuery.addEventListener('change', function () { if (!desktopQuery.matches) closeAll(); });
+        }
+
+        playSlider();
+    });
 
     $('.team-title-slider').slick({
         dots: false,
