@@ -13,7 +13,7 @@ $(document).ready(function () {
         speed: 5000,
         cssEase: "linear",
         pauseOnHover: false,
-        infinite: false,
+        infinite: true,
         draggable: false,  
         swipe: false,  
 
