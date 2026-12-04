@@ -2955,6 +2955,7 @@ RESPONSIVE
 .ts-info-wrapper{position:relative;}
 .ts-info-wrapper .clients-logo-main{overflow-x:clip;overflow-y:visible;}
 .ts-info-wrapper .slick-list{overflow:visible!important;}
+.trusted-companies-main .clients-logo-main .clients-logo-inner{ cursor: grab; user-select: none; -webkit-user-select: none;}
 .ts-info-wrapper .ts-info-name h2{text-transform: uppercase;}
 .ts-info-wrapper .ts-info-name h2,.ts-info-wrapper .ts-info-name .h2{text-transform:uppercase;font-size:24px;font-weight:500;}
 .ts-info-wrapper .ts-info-name p{font-size:14px;font-weight:300;letter-spacing:0.4px;margin:14px 0 20px;}
@@ -2964,7 +2965,7 @@ RESPONSIVE
 .ts-info-wrapper .ts-info-img{overflow:hidden; border-radius:16px; -webkit-border-radius:16px; -moz-border-radius:16px; -ms-border-radius:16px; -o-border-radius:16px; }
 .ts-info-wrapper .ts-info-img img{width:100%;height:auto; max-height: 170px; object-fit:cover;  border-radius:16px;}
 .ts-info-wrapper .client-logo-wrap{cursor:pointer;}
-.ts-info-wrapper .ts-info-slider{display:grid;position:absolute;z-index:2;left:0;right:0;bottom:100%;width:100%;background:#1c1c1c;color:#fff;border-radius:40px 40px 0 0;clip-path:inset(100% 0 0 0);will-change:clip-path;opacity:0;visibility:hidden;pointer-events:none;transition:all .3s ease;-webkit-transition:all .3s ease;-moz-transition:all .3s ease;-ms-transition:all .3s ease;-o-transition:all .3s ease;animation:tsSliderDown .3s cubic-bezier(.22,.61,.36,1) both;-webkit-animation:tsSliderDown .3s cubic-bezier(.22,.61,.36,1) both;}
+.ts-info-wrapper .ts-info-slider{display:grid;position:absolute;z-index:2;left:0;right:0;bottom:100%;width:100%; align-items: start; background:#1c1c1c;color:#fff;border-radius:40px 40px 0 0;clip-path:inset(100% 0 0 0);will-change:clip-path;opacity:0;visibility:hidden;pointer-events:none;transition:all .3s ease;-webkit-transition:all .3s ease;-moz-transition:all .3s ease;-ms-transition:all .3s ease;-o-transition:all .3s ease;animation:tsSliderDown .3s cubic-bezier(.22,.61,.36,1) both;-webkit-animation:tsSliderDown .3s cubic-bezier(.22,.61,.36,1) both;}
 .ts-info-wrapper .ts-info-slider.is-view{opacity:1;visibility:visible;pointer-events:auto;clip-path:inset(0 0 0 0);animation:tsSliderUp .3s cubic-bezier(.22,.61,.36,1) both;-webkit-animation:tsSliderUp .3s cubic-bezier(.22,.61,.36,1) both;transition:all .3s ease;-webkit-transition:all .3s ease;-moz-transition:all .3s ease;-ms-transition:all .3s ease;-o-transition:all .3s ease;}
 @keyframes tsSliderUp{
     from{clip-path:inset(50% 0 0 0);}
