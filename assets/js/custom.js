@@ -237,6 +237,7 @@ $(document).ready(function () {
 
         playSlider();
     });
+    // end
 
     $('.team-title-slider').slick({
         dots: false,
