@@ -1,6 +1,7 @@
 $(document).ready(function () {
 
-    // Client logo slider 4 Dec 2026
+    // Client logo slider -  4 Dec 2026
+    // <1199 continue running continuously even after clicking or dragging.
     $(function () {
         if (!document.querySelector('.ts-info-wrapper')) return;
 
@@ -15,6 +16,14 @@ $(document).ready(function () {
         var rafId = null;
         var lastTime = null;
         var trackX = null;
+
+        // Desktop (>=1200) = hover panel + hover pause. <=1199 = hamesha chalu
+        var desktopQuery = window.matchMedia('(min-width: 1200px)');
+        var lastTouchTime = 0;
+        var hideTimer;
+
+        function isDesktop() { return desktopQuery.matches; }
+        function recentTouch() { return Date.now() - lastTouchTime < 800; } // touch pachi aavta fake mouse events ignore karva
 
         var drag = {
             active: false,
@@ -132,7 +141,11 @@ $(document).ready(function () {
             drag.active = false;
             $logoMain.removeClass('is-grabbing');
             trackX = drag.currentTx;
-            if (!$logoInner.is(':hover') && !$PanelSliderMain.hasClass('is-view')) playSlider();
+
+            // <=1199: hamesha chalu. Desktop: hover/panel na hoy toj chalu
+            if (!isDesktop() || (!$logoInner.is(':hover') && !$PanelSliderMain.hasClass('is-view'))) {
+                playSlider();
+            }
             setTimeout(function () {
                 drag.moved = false;
                 isDraggingLogo = false;
@@ -141,14 +154,22 @@ $(document).ready(function () {
 
         // Hover & drag events (scoped to $logoInner / $wrapper)
         $logoInner
-            .on('mouseenter.ts', function () { if (!drag.active) pauseSlider(); })
-            .on('mouseleave.ts', function () { if (!drag.active && !$PanelSliderMain.hasClass('is-view')) playSlider(); })
+            .on('mouseenter.ts', function () {
+                if (!isDesktop() || recentTouch()) return; // <=1199 par pause nahi
+                if (!drag.active) pauseSlider();
+            })
+            .on('mouseleave.ts', function () {
+                if (!isDesktop()) return;
+                if (!drag.active && !$PanelSliderMain.hasClass('is-view')) playSlider();
+            })
             .on('mousedown.ts', function (e) {
                 if (e.button !== 0 || !getTrack()) return;
+                if (recentTouch()) return; // touch ni fake mouse event ignore
                 e.preventDefault();
                 startDrag(e.clientX, e.clientY);
             })
             .on('touchstart.ts', function (e) {
+                lastTouchTime = Date.now();
                 var t = e.originalEvent && e.originalEvent.touches;
                 if (!t || t.length !== 1 || !getTrack()) return;
                 drag.touchPending = true;
@@ -157,6 +178,7 @@ $(document).ready(function () {
                 drag.startY = t[0].clientY;
             })
             .on('touchmove.ts', function (e) {
+                lastTouchTime = Date.now();
                 var t = e.originalEvent && e.originalEvent.touches;
                 if (!t || t.length !== 1) return;
                 var cx = t[0].clientX;
@@ -176,7 +198,12 @@ $(document).ready(function () {
                     moveDrag(cx);
                 }
             })
-            .on('touchend.ts touchcancel.ts', stopDrag);
+            .on('touchend.ts touchcancel.ts', function () {
+                lastTouchTime = Date.now();
+                stopDrag();
+                // simple tap par pan slider chalu rakho
+                if (!isDesktop() && !drag.active && !rafId) playSlider();
+            });
 
         $(window)
             .off('mousemove.ts mouseup.ts blur.ts')
@@ -195,13 +222,10 @@ $(document).ready(function () {
         });
 
         // Desktop hover panel
-        var desktopQuery = window.matchMedia('(min-width: 1200px)');
-        var hideTimer;
-
         function closeAll() {
             $wrapper.find('.ts-info-panel.is-active').removeClass('is-active');
             $PanelSliderMain.removeClass('is-view');
-            if (!drag.active && !$logoInner.is(':hover')) playSlider();
+            if (!drag.active && (!isDesktop() || !$logoInner.is(':hover'))) playSlider();
         }
 
         function openPanel(id) {
@@ -222,17 +246,22 @@ $(document).ready(function () {
 
         $wrapper
             .on('mouseenter.ts', '.client-logo-wrap', function () {
-                if (!desktopQuery.matches) return;
+                if (!isDesktop()) return;
                 var id = $(this).attr('data-panel');
                 if (typeof id === 'undefined') scheduleClose();
                 else openPanel(id);
             })
-            .on('mouseleave.ts', '.client-logo-wrap', function () { if (desktopQuery.matches) scheduleClose(); })
+            .on('mouseleave.ts', '.client-logo-wrap', function () { if (isDesktop()) scheduleClose(); })
             .on('mouseenter.ts', '.ts-info-panel', function () { clearTimeout(hideTimer); })
-            .on('mouseleave.ts', '.ts-info-panel', function () { if (desktopQuery.matches) scheduleClose(); });
+            .on('mouseleave.ts', '.ts-info-panel', function () { if (isDesktop()) scheduleClose(); });
 
         if (desktopQuery.addEventListener) {
-            desktopQuery.addEventListener('change', function () { if (!desktopQuery.matches) closeAll(); });
+            desktopQuery.addEventListener('change', function () {
+                if (!desktopQuery.matches) {
+                    closeAll();
+                    playSlider();
+                }
+            });
         }
 
         playSlider();
