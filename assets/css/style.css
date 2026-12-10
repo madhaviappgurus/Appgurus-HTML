@@ -3058,3 +3058,21 @@ RESPONSIVE
 .testimonial-slider .testimonials-details .client-video-main img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
 .testimonial-slider .testimonials-details .client-video-main .img-mobile { display: none; }
 .testimonial-slider .testimonials-details .client-video-main .play-video { position: absolute; left: 0px; right: 0px; bottom: 0px; top: 0px; margin: auto; display: block; width: 75px; height: 75px; z-index: 2; }
+
+
+/* ===== Banner video slider - 10/12/26 ===== */
+.banner-sec{table-layout:fixed;}
+.banner-sec .banner-wrap{width:100%;}
+.banner-video-slider-wrap{position:relative;width:100%;}
+.banner-video-box .banner-video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;border-radius:20px;}
+
+/* Dots */
+.banner-video-slider .slick-dots{list-style:none;margin:18px 0 0;padding:0;display:flex!important;justify-content:center;align-items:center;gap:10px;}
+.banner-video-slider .slick-dots li{margin:0;padding:0;line-height:0;}
+.banner-video-slider .slick-dots li button{width:8px;height:8px;padding:0;border:0;border-radius:50px;font-size:0;color:transparent;background:rgba(255,255,255,.45);cursor:pointer;transition:all .3s ease;}
+.banner-video-slider .slick-dots li button:after{width:16px;height:16px;background:0 0;z-index:0;border-radius:100%;}
+.banner-video-slider .slick-dots li.slick-active button{background:#f05d28;    /* height: 16px; */box-shadow:0 0 12px rgba(240,93,40,0.55)}
+.banner-video-slider .banner-video-slide{padding:0 6px;outline:none;}
+@media (max-width:991px){
+.christmasstar{width:9rem;left:-65px;top:-25px;}
+}
