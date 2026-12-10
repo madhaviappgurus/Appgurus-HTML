@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+
+    <title>Appgurus</title>
+
+    <!-- ================ /GOOGLE FONT EOC =================== -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.png">
+    <link href="assets/font/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <!-- ================ /GOOGLE FONT EOC =================== -->
+
+    <!-- =================== /WEB CSS BOC ==================== -->
+    <link rel="stylesheet" type="text/css" href="./assets/css/bootstrap-5.0.2/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="./assets/font/graphik/stylesheet.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="./assets/css/media.css">
+
+    <!-- =================== /WEB CSS EOC ==================== -->
+
+    <style type="text/css">
+        .show_hide { display: none; }
+        .thank-you-sec { background: #FFF8F0; }
+
+        /* .thank-you-sec .thank-you-wp{min-height:calc(100vh - 300px);padding:180px 0px;position:relative;}*/
+        .thank-you-sec .thank-you-wp { min-height: 100vh; padding: 50px; position: relative;            /* display: flex; */ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; justify-content: center; }
+        .thank-you-sec .thank-you-wp .social-media-ty {            /* position: absolute;
+                left: 0px;
+                right: 0px;
+                bottom: 0px; */
+        padding: 50px 0 50px; }
+        .social-media-ty { text-align: center; }
+        .social-media-ty p { font-size: 20px; color: #000; margin-bottom: 5px; line-height: 25px; font-weight: 500; }
+        .social-media-ty ul.social-link { display: flex; align-items: center; justify-content: center; }
+        .social-media-ty ul.social-link li { display: inline-block; margin: 15px; }
+        .thank-you-contant { text-align: center; }
+        .thank-you-text h2.orange_text { font-size: 48px; line-height: 58px; color: #F05D27 !important; margin: 30px 0px 10px; }
+        .thank-you-icon img { max-width: 75px; }
+        .thank-you-text p { font-size: 24px; margin-bottom: 0px; color: #000; }
+        .thank-you-text p { font-size: 18px; margin-bottom: 0px; color: #000; line-height: 26px; font-weight: 400; }
+        @media (max-width:767.98px) {
+            .thank-you-icon img { max-width: 55px; }
+            .thank-you-text h2.orange_text { font-size: 38px; line-height: 50px; margin: 25px 0px 5px; }
+            .thank-you-text p { font-size: 18px; }
+            .social-media-ty p { font-size: 18px; }
+        }
+
+        /* Printed Animation CSS */
+        .ty-stage { margin: 0 auto; }
+        .ty-phone { position: relative; width: 340px; height: 700px; border-radius: 58px; padding: 11px; background: linear-gradient(145deg, #3a3a45, #15151b 40%, #2b2b35); box-shadow: 0 0 0 2px #0b0b0f, inset 0 0 0 2px #4a4a57, 0 40px 70px -20px rgba(80, 40, 10, .45), 0 14px 24px -10px rgba(80, 40, 10, .3); }
+        .ty-phone::before, .ty-phone::after { content: ""; position: absolute; width: 4px; background: #23232b; border-radius: 3px; }
+        .ty-phone::before { left: -4px; top: 130px; height: 56px; box-shadow: 0 74px 0 #23232b; }
+        .ty-phone::after { right: -4px; top: 170px; height: 84px; }
+        .ty-screen { position: relative; height: 100%; border-radius: 48px; background: #f1ebe4; overflow: hidden; isolation: isolate; }
+        .ty-island { position: absolute; z-index: 21; top: 11px; left: 50%; transform: translateX(-50%); width: 100px; height: 28px; border-radius: 20px; background: #050507; }
+        .ty-statusbar { position: absolute; z-index: 20; inset: 0 0 auto 0; height: 48px; display: flex; justify-content: space-between; align-items: center; padding: 6px 30px 0 34px; font: 600 14px "Graphik", system-ui, -apple-system, sans-serif; color: #111; background: linear-gradient(#f1ebe4 70%, rgba(241, 235, 228, 0)); }
+        .ty-statusbar .icons { display: flex; gap: 6px; align-items: center; }
+        .ty-slot { position: absolute; top: 56px; left: 14px; right: 14px; height: 26px; border-radius: 14px; background: linear-gradient(#2a2a2e, #0c0c0e); box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .12); }
+        .ty-slot::after { content: ""; position: absolute; pointer-events: none; z-index: 9; border-radius: 10px; top: 10px; height: 16px; background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0)); right: 4px; left: 4px; }
+        .ty-scroller { position: absolute; z-index: 5; top: 68px; left: 0; right: 0; bottom: 0; overflow-y: auto; overflow-x: hidden; padding: 0 24px 110px; scrollbar-width: none; }
+        .ty-scroller::-webkit-scrollbar { display: none; }
+        .rc-wrap { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .14)) drop-shadow(0 1px 1px rgba(0, 0, 0, .12)); transition: transform .9s cubic-bezier(.6, -.2, .7, 1), opacity .9s; }
+        .rc-wrap.torn { transform: translateY(130%) rotate(2.5deg); opacity: 0; }
+        .rc-paper { background: #fff; font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #111; padding: 0 18px; border-radius: 8px 9px 0 0; }
+        .rc-end { height: 0; overflow: hidden; background:  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'><polygon points='0,0 12,0 6,9' fill='%23fff'/></svg>") repeat-x;}
+        .rc-end.on { height: 9px; }
+        .rc-head { text-align: center; padding: 26px 0 6px; }
+        .rc-head img, .rc-head svg { display: block; margin: 0 auto 16px; }
+        .rc-title { font-weight: 800; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; }
+        .rc-meta { text-align: center; font-size: 10.5px; line-height: 1.9; letter-spacing: .03em; text-transform: uppercase; padding: 8px 0 14px; }
+        .rc-dash { border: 0; border-top: 1.5px dashed #bdbdba; margin: 8px 0; opacity: 1; height: 0; background: none; }
+        .rc-section { font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 10px 0 4px; }
+
+        /* each field: label on top, value breaks to the next line (wraps, never overflows) */
+        .rc-row { display: block; padding: 9px 0 8px; border-bottom: 1px dotted #e3e3e0; }
+        .rc-row .k { display: block; font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: #8a8a86; margin-bottom: 4px; }
+        .rc-row .v { display: block; font-size: 11.5px; font-weight: 700; line-height: 1.45; color: #111; text-transform: none; overflow-wrap: anywhere; word-break: break-word; }
+        .rc-long { padding: 8px 0 6px; }
+        .rc-long .k { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; }
+        .rc-long .v { font-size: 10.5px; line-height: 1.7; color: #333; word-break: break-word; white-space: pre-wrap; }
+        .rc-total { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 8px; font-weight: 800; font-size: 14px; }
+        .rc-total b { font-size: 15px; }
+        .rc-sum { display: flex; justify-content: space-between; font-size: 10px; padding: 3.5px 0; text-transform: uppercase; letter-spacing: .03em; }
+        .rc-sum span:first-child { color: #555; }
+        .rc-sum span:last-child { font-weight: 600; }
+        .rc-note { font-size: 8.5px; line-height: 1.75; color: #777; padding: 12px 0; }
+        .rc-foot { text-align: center; font-size: 10px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; padding: 10px 0 30px; }
+
+        /* dock */
+        .ty-dock { position: absolute; z-index: 18; left: 16px; right: 16px; bottom: 20px; display: flex; gap: 8px; opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .5s, transform .6s cubic-bezier(.2, 1, .3, 1); }
+        .ty-dock.show { opacity: 1; transform: none; pointer-events: auto; }
+        .ty-dock .button { flex: 1; border: 0; cursor: pointer; border-radius: 999px; padding: 12px 20px; display: flex; align-items: center; justify-content: center; gap: 3px; background: rgba(255, 255, 255, .94); color: #111; backdrop-filter: blur(8px); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .25), inset 0 0 0 1px rgba(0, 0, 0, .04); transition: transform .15s; }
+        .ty-dock .button:first-child { background: #F05D27; color: #fff; flex: 1.15; }
+        .ty-dock .button:hover { transform: translateY(-2px); }
+        .ty-dock svg { width: 20px; height: 20px; }
+        .ty-home { position: absolute; z-index: 25; bottom: 7px; left: 50%; transform: translateX(-50%); width: 120px; height: 4px; border-radius: 4px; background: #111; opacity: .85; }
+        @media (prefers-reduced-motion:reduce) {
+            .ty-stage * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
+        @media (max-width:991px) {
+            .thank-you-sec .thank-you-wp { grid-template-columns: 1fr; padding: 50px 16px 50px; gap: 0; }
+            .thank-you-sec .thank-you-wp .social-media-ty { padding: 50px 0 0; }
+            .thank-you-contant { margin-bottom: 40px; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ====== /WRAPPER BOC ====== -->
+    <div class="page-wrapper ">
+
+        <!-- Content Start -->
+        <section class="thank-you-sec">
+            <div class="container">
+                <div class="thank-you-wp">
+
+                    <div class="thankyou-left">
+                        <div class="thank-you-contant">
+                            <div class="thank-you-icon">
+                                <img src="https://appgurus.app.devlaunchpad.com.au/wp-content/themes/appgurus/images/send.svg"
+                                    alt="#">
+                            </div>
+                            <div class="thank-you-text">
+                                <h2 class="orange_text">Thank You!</h2>
+                                <p>We appreciate your enquiry. <br> We'll be in touch with you soon.</p>
+                            </div>
+                        </div>
+
+                        <div class="social-media-ty d-lg-block d-none">
+                            <p>Connect with us</p>
+                            <ul class="social-link">
+                                <li>
+                                    <a href="https://www.linkedin.com/company/appgurus" target="_blank"
+                                        class="social-icon">
+                                        <img class="icon-1"
+                                            src="https://appgurus.app.devlaunchpad.com.au/wp-content/themes/appgurus/images/linkedin-icon.png"
+                                            alt="#">
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.facebook.com/appgurus" target="_blank" class="social-icon">
+                                        <img class="icon-1"
+                                            src="https://appgurus.app.devlaunchpad.com.au/wp-content/themes/appgurus/images/facebook-icon.png"
+                                            alt="#">
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.instagram.com/appgurus" target="_blank" class="social-icon">
+                                        <img class="icon-1"
+                                            src="https://appgurus.app.devlaunchpad.com.au/wp-content/themes/appgurus/images/instagram.png"
+                                            alt="#">
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Submitted data with Printed Animation -->
+                    <div class="ty-stage">
+                        <div class="ty-phone" id="tyPhone">
+                            <div class="ty-screen">
+                                <div class="ty-island"></div>
+                                <div class="ty-statusbar">
+                                    <span>9:41</span>
+                                    <span class="icons">
+                                        <svg width="18" height="12" viewBox="0 0 18 12" fill="#111">
+                                            <rect x="0" y="8" width="3" height="4" rx="1" />
+                                            <rect x="5" y="5.5" width="3" height="6.5" rx="1" />
+                                            <rect x="10" y="3" width="3" height="9" rx="1" />
+                                            <rect x="15" y="0" width="3" height="12" rx="1" />
+                                        </svg>
+                                        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="#111"
+                                            stroke-width="1.8" stroke-linecap="round">
+                                            <path d="M1 4.2a10 10 0 0 1 14 0M3.5 7a6.4 6.4 0 0 1 9 0" />
+                                            <circle cx="8" cy="10" r="1.2" fill="#111" stroke="none" />
+                                        </svg>
+                                        <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+                                            <rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#111"
+                                                opacity=".4" />
+                                            <rect x="2" y="2" width="18" height="8" rx="2.2" fill="#111" />
+                                            <rect x="23" y="4" width="1.6" height="4" rx=".8" fill="#111"
+                                                opacity=".5" />
+                                        </svg>
+                                    </span>
+                                </div>
+
+                                <div class="ty-slot"></div>
+
+                                <!-- scroller : receipt paper scrolls inside this -->
+                                <div class="ty-scroller" id="tyScroller">
+                                    <div class="rc-wrap" id="rcWrap">
+                                        <div class="rc-paper" id="rcPaper">
+
+                                            <!-- Header -->
+                                            <div class="rc-head">
+                                                <svg width="41" height="40" viewBox="0 0 41 40" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <circle cx="20.4882" cy="6.09756" r="6.09756" fill="#F05D27" />
+                                                    <path
+                                                        d="M4.14634 29.2112H12.6829V32.5039H5.36585C5.07317 32.6015 4.5122 33.6015 4.26829 34.0893C3.58537 35.5527 4.22764 36.3251 4.63415 36.5283H13.9024C15.6585 36.5283 16.0163 34.6584 15.9756 33.7234C15.8943 30.0242 15.7317 22.2356 15.7317 20.6747C15.7317 19.1137 14.5122 19.5364 13.9024 19.9429L9.14634 22.9917C7.58537 23.8698 6.78862 25.7966 6.58537 26.6503L2.43902 27.8698C2.73171 22.8942 6.62602 19.7803 8.53659 18.8454L16.3415 13.9673C18.5854 13.2844 19.3902 15.1462 19.5122 16.1624V37.7478C19.5122 39.5039 18.0488 39.9429 17.3171 39.9429H2.56098C0.609756 39.9429 0.0406504 38.4795 0 37.7478C0.97561 30.6258 3.17073 29.0893 4.14634 29.2112Z"
+                                                        fill="#F05D27" />
+                                                    <path
+                                                        d="M36.8302 29.2112H28.2936V32.5039H35.6107C35.9034 32.6015 36.4644 33.6015 36.7083 34.0893C37.3912 35.5527 36.7489 36.3251 36.3424 36.5283H27.0741C25.318 36.5283 24.9603 34.6584 25.001 33.7234C25.0823 30.0242 25.2449 22.2356 25.2449 20.6747C25.2449 19.1137 26.4644 19.5364 27.0741 19.9429L31.8302 22.9917C33.3912 23.8698 34.1879 25.7966 34.3912 26.6503L38.5375 27.8698C38.2449 22.8942 34.3505 19.7803 32.44 18.8454L24.6351 13.9673C22.3912 13.2844 21.5863 15.1462 21.4644 16.1624V37.7478C21.4644 39.5039 22.9278 39.9429 23.6595 39.9429H38.4156C40.3668 39.9429 40.9359 38.4795 40.9766 37.7478C40.001 30.6258 37.8058 29.0893 36.8302 29.2112Z"
+                                                        fill="black" />
+                                                </svg>
+                                                <div class="rc-title">Enquiry Details</div>
+                                            </div>
+                                            <div class="rc-meta">December 10, 2026</div>
+                                            <hr class="rc-dash">
+
+                                            <!-- Submitted details -->
+                                            <!-- <div class="rc-section">Your details</div> -->
+                                            <div class="rc-row"><span class="k">Budget in AUD</span><span
+                                                    class="v">Below 5K</span></div>
+                                            <div class="rc-row"><span class="k">First Name</span><span class="v">First
+                                                    name</span></div>
+                                            <div class="rc-row"><span class="k">Last Name</span><span class="v">Last
+                                                    name</span></div>
+                                            <div class="rc-row"><span class="k">Email</span><span
+                                                    class="v">youremail@example.com</span></div>
+                                            <div class="rc-row"><span class="k">Phone</span><span class="v">+61 000 000
+                                                    000</span></div>
+
+                                            <hr class="rc-dash">
+                                            <div class="rc-long">
+                                                <div class="k">Project details</div>
+                                                <div class="v">Your project details will be printed here.</div>
+                                            </div>
+
+                                            <!-- Summary -->
+                                            <hr class="rc-dash">
+                                            <div class="rc-total"><span>TOTAL:</span><b>6 FIELDS</b></div>
+                                            <div class="rc-sum"><span>Submitted</span><span>14:32</span></div>
+                                            <div class="rc-sum"><span>Reference</span><span>#4821</span></div>
+                                            <div class="rc-sum"><span>Status</span><span>Received</span></div>
+                                            <hr class="rc-dash" style="margin-top:14px">
+                                          
+                                            <div class="rc-foot">Thanks for getting in touch.</div>
+
+                                        </div>
+                                        <div class="rc-end" id="rcEnd"></div>
+                                    </div>
+                                </div>
+
+                                <div class="ty-dock" id="tyDock">
+                                    <a class="button" href="tel:0123456789">
+                                        call us
+                                    </a>
+                                </div>
+                                <div class="ty-home"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-media-ty d-lg-none d-block">
+                        <p>Connect with us</p>
+                        <ul class="social-link">
+                            <li>
+                                <a href="https://www.linkedin.com/company/appgurus" target="_blank"
+                                    class="social-icon">
+                                    <img class="icon-1"
+                                        src="https://appgurus.app.devlaunchpad.com.au/wp-content/themes/appgurus/images/linkedin-icon.png"
+                                        alt="#">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.facebook.com/appgurus" target="_blank" class="social-icon">
+                                    <img class="icon-1"
+                                        src="https://appgurus.app.devlaunchpad.com.au/wp-content/themes/appgurus/images/facebook-icon.png"
+                                        alt="#">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.instagram.com/appgurus" target="_blank" class="social-icon">
+                                    <img class="icon-1"
+                                        src="https://appgurus.app.devlaunchpad.com.au/wp-content/themes/appgurus/images/instagram.png"
+                                        alt="#">
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content End -->
+    </div>
+
+    <script type="text/javascript" src="./assets/js/bootstrap-5.0.2/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="./assets/js/typed.min.js"></script>
+    <script type="text/javascript" src="./assets/js/custom.js"></script>
+
+    <!-- Printed animation (receipt content is static HTML in #rcPaper) -->
+    <script>
+        (function () {
+            var $ = function (id) { return document.getElementById(id); };
+            var paper = $('rcPaper'), wrap = $('rcWrap'), end = $('rcEnd'),
+                scroller = $('tyScroller'), dock = $('tyDock'), phone = $('tyPhone');
+            if (!paper || !wrap || !scroller || !phone) return;
+
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); };
+            var runId = 0;
+
+            /* ---------- fit phone to screen ---------- */
+            function fit() {
+                var k = window.innerWidth <= 991
+                    ? Math.min(1, (window.innerWidth - 32) / 360)
+                    : Math.min(1, (window.innerHeight - 60) / 720);
+                phone.style.zoom = Math.max(0.6, k);
+            }
+            fit();
+            window.addEventListener('resize', fit);
+
+            var ease = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+
+            function feed(id) {
+                return new Promise(function (resolve) {
+                    var H = wrap.offsetHeight;
+                    var dur = reduce ? 0 : Math.min(7000, Math.max(3200, H * 7));
+                    if (!dur) { wrap.style.clipPath = ''; return resolve(); }
+                    var t0 = performance.now();
+                    (function frame(now) {
+                        if (id !== runId) return resolve();
+                        var p = Math.min(1, (now - t0) / dur), shown = ease(p) * H;
+                        wrap.style.clipPath = 'inset(0 -20px ' + Math.max(0, H - shown) + 'px -20px)';
+                        scroller.scrollTop = Math.max(0, shown - scroller.clientHeight + 70);
+                        if (p < 1) requestAnimationFrame(frame);
+                        else { wrap.style.clipPath = ''; resolve(); }
+                    })(t0);
+                });
+            }
+
+            async function print() {
+                var id = ++runId;
+                wrap.classList.remove('torn');
+                dock.classList.remove('show');
+                end.classList.add('on');
+                scroller.scrollTop = 0;
+                wrap.style.clipPath = 'inset(0 -20px 100% -20px)';
+                await sleep(500);
+                await feed(id);
+                if (id !== runId) return;
+                await sleep(400);
+                if (id !== runId) return;
+                dock.classList.add('show');
+                scroller.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+            }
+
+            window.ReceiptStage = { print: print };
+            print();
+        })();
+    </script>
+</body>
+
+</html>
