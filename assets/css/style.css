@@ -2899,7 +2899,7 @@ RESPONSIVE
 
 /* Christmas banner style 24 Nov 2026*/
 .christmascap{position:absolute;left:-0.07em;top:-0.28em;pointer-events:none;}
-.christmasstar{position:absolute;z-index:1;background:transparent;width:11rem;left:-85px;top:-60px;}
+.christmasstar{position:absolute;z-index:10;background:transparent;width:11rem;left:-85px;top:-60px;}
 .chr-whitelayer{position:absolute;left:0;right:0;height:auto;display:block;bottom:-2px;z-index:1;}
 .chr-whitelayer img:first-child{bottom:0;position:absolute;display: none;}
 .chr-whitelayer img:last-child{position:relative;z-index:2;}

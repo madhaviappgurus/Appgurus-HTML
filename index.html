@@ -390,6 +390,10 @@
             -webkit-clip-path: polygon(0% 0%, 20% 0%, 20% 100%, 20% 100%, 20% 0%, 40% 0%, 40% 100%, 40% 100%, 40% 0%, 60% 0%, 60% 100%, 60% 100%, 60% 0%, 80% 0%, 80% 100%, 80% 100%, 80% 0%, 100% 0%, 100% 100%, 0% 100%);
             clip-path: polygon(0% 0%, 20% 0%, 20% 100%, 20% 100%, 20% 0%, 40% 0%, 40% 100%, 40% 100%, 40% 0%, 60% 0%, 60% 100%, 60% 100%, 60% 0%, 80% 0%, 80% 100%, 80% 100%, 80% 0%, 100% 0%, 100% 100%, 0% 100%);
         }
+        
+        .banner-video-slider-wrap:not(.has-slick) .banner-video-slider:not(.slick-initialized) .banner-video-slide:not(:first-child) {
+            display: none !important;
+        }
     </style>
 </head>
 
@@ -1352,18 +1356,6 @@
                                     </div>
                                 </div>
                             </div>
-                            <!-- <div class="col-lg-5">
-                                <div class="client-video-main h-client-video">
-                                    <img src="assets/images/christmas-star.gif" class="christmasstar" alt="">
-
-                                    <div class="client-f-video"></div>
-                                    <img src="assets/images/kv.png" class="img-fluid img-desktop" alt="#">
-                                    <img src="assets/images/Francine Zahra - Kindred Village.png" class="img-mobile">
-                                    <a href="#" data-bs-toggle="modal" data-bs-target="#videoModal" class="play-video">
-                                        <img src="assets/images/play-icon.svg" alt="#">
-                                    </a>
-                                </div>
-                            </div> -->
                             <div class="col-lg-5">
                                 <div class="banner-video-slider-wrap">
                                     <img src="assets/images/christmas-star.gif" class="christmasstar" alt="">
@@ -4599,6 +4591,7 @@
                 setTimeout(() => {
                     triggerButton.focus();
                 }, 100);
+
             });
         }
     });
