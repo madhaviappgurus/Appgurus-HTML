@@ -102,8 +102,8 @@
         /* dock */
         .ty-dock { position: absolute; z-index: 18; left: 24px; right: 24px; bottom: 24px; display: flex; gap: 8px; opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .5s, transform .6s cubic-bezier(.2, 1, .3, 1); }
         .ty-dock.show { opacity: 1; transform: none; pointer-events: auto; }
-        .ty-dock .button { flex: 1; border: 0; cursor: pointer; border-radius: 999px; padding: 12px 20px; display: flex; align-items: center; justify-content: center; gap: 3px; background: rgba(255, 255, 255, .94); color: #111; backdrop-filter: blur(8px); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(0, 0, 0, .04); transition: transform .15s; }
-        .ty-dock .button:last-child { background: #F05D27; color: #fff;}
+        .ty-dock .button { flex: 1; border: 0; cursor: pointer; border-radius: 999px; padding: 12px 16px; display: flex; align-items: center; justify-content: center; gap: 3px; background: rgba(255, 255, 255, .94); color: #111; backdrop-filter: blur(8px); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(0, 0, 0, .04); transition: transform .15s; }
+        .ty-dock .button:last-child { background: #F05D27; color: #fff;  flex: 0.8;}
         .ty-dock .button:hover { transform: translateY(-2px); }
         .ty-dock svg { width: 20px; height: 20px; }
         .ty-home { position: absolute; z-index: 25; bottom: 7px; left: 50%; transform: translateX(-50%); width: 120px; height: 4px; border-radius: 4px; background: #111; opacity: .85; }
@@ -114,6 +114,10 @@
             .thank-you-sec .thank-you-wp { grid-template-columns: 1fr; padding: 50px 16px 50px; gap: 0; }
             .thank-you-sec .thank-you-wp .social-media-ty { padding: 50px 0 0; }
             .thank-you-contant { margin-bottom: 40px; }
+            .ty-island{width: 88px; height: 22px;}
+            .ty-statusbar .icons{transform: scale(0.9);}
+            .ty-statusbar span{font-size: 11px;}
+            .ty-phone{ width: 320px; height: 610px; border-radius: 55px; padding: 8px;}
         }
 
     </style>
@@ -267,7 +271,7 @@
                                 <div class="ty-dock" id="tyDock">
                                     <button class="button" id="tySave" data-format="pdf">
                                         <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg> -->
-                                        Save
+                                        Download
                                     </button>
                                     <a href="tel:1234567890" class="button">
                                         <!-- <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 513.64 513.64"><g><path d="m499.66 376.96-71.68-71.68c-25.6-25.6-69.12-15.359-79.36 17.92-7.68 23.041-33.28 35.841-56.32 30.72-51.2-12.8-120.32-79.36-133.12-133.12-7.68-23.041 7.68-48.641 30.72-56.32 33.28-10.24 43.52-53.76 17.92-79.36l-71.68-71.68c-20.48-17.92-51.2-17.92-69.12 0L18.38 62.08c-48.64 51.2 5.12 186.88 125.44 307.2s256 176.641 307.2 125.44l48.64-48.64c17.921-20.48 17.921-51.2 0-69.12" fill="#000000" opacity="1" data-original="#000000" class=""></path></g></svg> -->
@@ -462,7 +466,7 @@
                     if (saveBtn.classList.contains('is-saving')) return;
                     var label = saveBtn.innerHTML;
                     saveBtn.classList.add('is-saving');
-                    saveBtn.textContent = 'Saving...';
+                    saveBtn.textContent = 'Downloading...';
                     await saveReceipt();
                     saveBtn.innerHTML = label;
                     saveBtn.classList.remove('is-saving');
