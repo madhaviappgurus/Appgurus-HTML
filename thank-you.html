@@ -112,11 +112,12 @@
         @media (max-width:991px) {
             .thank-you-sec .thank-you-wp { grid-template-columns: 1fr; padding: 50px 16px 50px; gap: 0; }
             .thank-you-sec .thank-you-wp .social-media-ty { padding: 50px 0 0; }
-            .thank-you-contant { margin-bottom: 40px; }
+            .thank-you-contant { margin-bottom: 30px; }
             .ty-island{width: 88px; height: 22px;}
             .ty-statusbar .icons{transform: scale(0.9);}
             .ty-statusbar span{font-size: 11px;}
             .ty-phone{ width: 320px; height: 610px; border-radius: 55px; padding: 8px;}
+            .thank-you-text h2.orange_text{margin-top: 0;}
         }
 
     </style>
@@ -134,7 +135,7 @@
 
                     <div class="thankyou-left">
                         <div class="thank-you-contant">
-                            <div class="thank-you-icon">
+                            <div class="thank-you-icon d-lg-block d-none">
                                 <img src="https://appgurus.app.devlaunchpad.com.au/wp-content/themes/appgurus/images/send.svg"
                                     alt="#">
                             </div>
@@ -323,42 +324,81 @@
     <script type="text/javascript" src="./assets/js/jspdf.umd.min.js"></script>
 
     <!-- Printed animation (receipt content is static HTML in #rcPaper) -->
-    <script>    
+    <script>
         (function () {
-            var $ = function (id) { return document.getElementById(id); };
-            var paper = $('rcPaper'), wrap = $('rcWrap'), end = $('rcEnd'),
-                scroller = $('tyScroller'), dock = $('tyDock'), phone = $('tyPhone');
+            var $ = function (id) {
+                return document.getElementById(id);
+            };
+            var paper = $('rcPaper'),
+                wrap = $('rcWrap'),
+                end = $('rcEnd'),
+                scroller = $('tyScroller'),
+                dock = $('tyDock'),
+                phone = $('tyPhone');
             if (!paper || !wrap || !scroller || !phone) return;
-
-            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); };
+            var reduce = window.matchMedia &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var sleep = function (ms) {
+                return new Promise(function (resolve) {
+                    setTimeout(resolve, reduce ? 0 : ms);
+                });
+            };
             var runId = 0;
 
-            /* ---------- fit phone to screen ---------- */
+            /* ---------- Fit Phone to Screen ---------- */
             function fit() {
                 var k = window.innerWidth <= 991
                     ? Math.min(1, (window.innerWidth - 32) / 360)
                     : Math.min(1, (window.innerHeight - 60) / 720);
+
                 phone.style.zoom = Math.max(0.6, k);
             }
             fit();
             window.addEventListener('resize', fit);
 
-            var ease = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+            var ease = function (t) {
+                return t < 0.5
+                    ? 2 * t * t
+                    : 1 - Math.pow(-2 * t + 2, 2) / 2;
+            };
+
+            /* ---------- Receipt Animation ---------- */
 
             function feed(id) {
                 return new Promise(function (resolve) {
+
                     var H = wrap.offsetHeight;
                     var dur = reduce ? 0 : Math.min(7000, Math.max(3200, H * 7));
-                    if (!dur) { wrap.style.clipPath = ''; return resolve(); }
+
+                    if (!dur) {
+                        wrap.style.clipPath = '';
+                        return resolve();
+                    }
+
                     var t0 = performance.now();
+
                     (function frame(now) {
+
                         if (id !== runId) return resolve();
-                        var p = Math.min(1, (now - t0) / dur), shown = ease(p) * H;
-                        wrap.style.clipPath = 'inset(0 -20px ' + Math.max(0, H - shown) + 'px -20px)';
-                        scroller.scrollTop = Math.max(0, shown - scroller.clientHeight + 70);
-                        if (p < 1) requestAnimationFrame(frame);
-                        else { wrap.style.clipPath = ''; resolve(); }
+
+                        var p = Math.min(1, (now - t0) / dur);
+                        var shown = ease(p) * H;
+
+                        wrap.style.clipPath =
+                            'inset(0 -20px ' + Math.max(0, H - shown) + 'px -20px)';
+
+                        scroller.scrollTop = Math.max(
+                            0,
+                            shown - scroller.clientHeight + 70
+                        );
+
+                        if (p < 1) {
+                            requestAnimationFrame(frame);
+                        } else {
+                            wrap.style.clipPath = '';
+                            resolve();
+                        }
+
                     })(t0);
                 });
             }
@@ -368,114 +408,310 @@
                 wrap.classList.remove('torn');
                 dock.classList.remove('show');
                 end.classList.add('on');
+
                 scroller.scrollTop = 0;
                 wrap.style.clipPath = 'inset(0 -20px 100% -20px)';
+
                 await sleep(500);
                 await feed(id);
+
                 if (id !== runId) return;
+
                 await sleep(400);
+
                 if (id !== runId) return;
+
                 dock.classList.add('show');
-                scroller.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+
+                scroller.scrollTo({
+                    top: 0,
+                    behavior: reduce ? 'auto' : 'smooth'
+                });
             }
 
-            // Save PNG or PDF format functionality
+            /* ---------- PDF Settings ---------- */
+
             var saveBtn = $('tySave');
-            var FILE_NAME = 'enquiry-details';
-            var EXPORT_WIDTH = 270;      // paper width in px (phone screen 318 - 2 x 24 padding)
-            var EXPORT_PAD = 24;         // space around the paper in the saved file
-            var EXPORT_BG = '#f1ebe4';   // background behind the paper in the saved file
-            var EXPORT_SCALE = 3;        // 3 = sharp image
+            var EXPORT_WIDTH = 270;
+            var EXPORT_PAD = 24;
+            var EXPORT_BG = '#f1ebe4';
+            var EXPORT_SCALE = 3;
 
-            function download(blob, name) {
-                var a = document.createElement('a');
-                a.href = URL.createObjectURL(blob);
-                a.download = name;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+            /* ---------- Dynamic PDF Filename ---------- */
+
+            var memoryPdfCount = 0;
+
+            function getPdfFileName() {
+
+                var today = new Date();
+
+                var day = String(today.getDate()).padStart(2, '0');
+                var month = String(today.getMonth() + 1).padStart(2, '0');
+                var year = today.getFullYear();
+
+                var date = day + '-' + month + '-' + year;
+                var storageKey = 'AG_PDF_COUNT_' + date;
+
+                var count;
+
+                try {
+
+                    count = Number(localStorage.getItem(storageKey) || 0);
+                    count++;
+
+                    localStorage.setItem(storageKey, String(count));
+
+                    memoryPdfCount = count;
+
+                } catch (e) {
+
+                    // Fallback if Safari blocks localStorage
+                    memoryPdfCount++;
+                    count = memoryPdfCount;
+
+                }
+
+                return 'AG_' + date + '_' + String(count).padStart(2, '0');
             }
+
+            /* ---------- Wait for Images ---------- */
+
+            function waitForImages(container) {
+
+                var images = Array.prototype.slice.call(
+                    container.querySelectorAll('img')
+                );
+
+                return Promise.all(images.map(function (img) {
+
+                    if (img.complete) {
+                        return Promise.resolve();
+                    }
+
+                    return new Promise(function (resolve) {
+
+                        img.onload = resolve;
+                        img.onerror = resolve;
+
+                    });
+
+                }));
+            }
+
+            /* ---------- Save PDF Only ---------- */
 
             async function saveReceipt() {
-                var format = (saveBtn.getAttribute('data-format') || 'png').toLowerCase();
-                if (typeof html2canvas === 'undefined') { alert('Could not load the save library. Please try again.'); return; }
-                if (format === 'pdf' && !(window.jspdf && window.jspdf.jsPDF)) { alert('Could not load the PDF library. Please try again.'); return; }
+
+                if (typeof html2canvas === 'undefined') {
+                    throw new Error('html2canvas library is not loaded.');
+                }
+
+                if (!(window.jspdf && window.jspdf.jsPDF)) {
+                    throw new Error('jsPDF library is not loaded.');
+                }
 
                 var host = document.createElement('div');
-                host.style.cssText = 'position:fixed;left:-10000px;top:0;box-sizing:content-box;width:' + EXPORT_WIDTH +
-                    'px;padding:' + EXPORT_PAD + 'px;background:' + EXPORT_BG + ';';
+
+                host.style.cssText =
+                    'position:fixed;' +
+                    'left:-10000px;' +
+                    'top:0;' +
+                    'box-sizing:content-box;' +
+                    'width:' + EXPORT_WIDTH + 'px;' +
+                    'padding:' + EXPORT_PAD + 'px;' +
+                    'background:' + EXPORT_BG + ';';
+
                 var copy = wrap.cloneNode(true);
+
                 copy.removeAttribute('id');
                 copy.removeAttribute('style');
                 copy.classList.remove('torn');
-                [copy].concat([].slice.call(copy.querySelectorAll('*'))).forEach(function (el) { el.style.transition = 'none'; });
-                [].forEach.call(copy.querySelectorAll('[id]'), function (el) { if (!el.closest('svg')) el.removeAttribute('id'); });
-                copy.querySelector('.rc-end').classList.add('on');
+
+                [copy].concat(
+                    Array.prototype.slice.call(copy.querySelectorAll('*'))
+                ).forEach(function (el) {
+                    el.style.transition = 'none';
+                });
+
+                [].forEach.call(copy.querySelectorAll('[id]'), function (el) {
+
+                    if (!el.closest('svg')) {
+                        el.removeAttribute('id');
+                    }
+
+                });
+
+                var receiptEnd = copy.querySelector('.rc-end');
+
+                if (receiptEnd) {
+                    receiptEnd.classList.add('on');
+                }
+
+                /* Safari: SVG images (logo + jagged edge background) taint the canvas
+                ("The operation is insecure"). So draw both without SVG images. */
+                var jag = copy.querySelector('.rc-end');
+                if (jag) {
+                    jag.style.background = 'none';
+                    jag.style.overflow = 'hidden';
+                    jag.style.height = '9px';
+                    var n = Math.ceil(EXPORT_WIDTH / 12) + 1;
+                    for (var i = 0; i < n; i++) {
+                        var t = document.createElement('span');
+                        t.style.cssText = 'float:left;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid #fff;';
+                        jag.appendChild(t);
+                    }
+                }
+
+                /* inline logo svg -> PNG <img> (falls back to the svg if the browser refuses) */
+                var logo = copy.querySelector('.rc-head svg');
+                var liveLogo = wrap.querySelector('.rc-head svg');
+                if (logo && liveLogo) {
+                    try {
+                        var lw = liveLogo.getBoundingClientRect().width || 160;
+                        var lh = liveLogo.getBoundingClientRect().height || 32;
+                        var xml = new XMLSerializer().serializeToString(logo);
+                        if (!/xmlns=/.test(xml)) xml = xml.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+                        xml = xml.replace(/<svg([^>]*?)\swidth="[^"]*"/, '<svg$1').replace(/<svg([^>]*?)\sheight="[^"]*"/, '<svg$1')
+                                .replace('<svg', '<svg width="' + lw * 4 + '" height="' + lh * 4 + '"');
+                        var im = new Image();
+                        await new Promise(function (res, rej) {
+                            im.onload = res; im.onerror = rej;
+                            im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+                        });
+                        var c = document.createElement('canvas');
+                        c.width = lw * 4; c.height = lh * 4;
+                        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+                        var png = c.toDataURL('image/png');
+                        var out = document.createElement('img');
+                        out.src = png;
+                        out.style.cssText = 'display:block;margin:0 auto 16px;width:' + lw + 'px;height:' + lh + 'px;max-width:none;';
+                        logo.parentNode.replaceChild(out, logo);
+                    } catch (e) { /* keep inline svg */ }
+                }
+
                 host.appendChild(copy);
                 document.body.appendChild(host);
 
-                [].forEach.call(copy.querySelectorAll('svg'), function (svg) {
-                    var r = svg.getBoundingClientRect();
-                    svg.setAttribute('width', r.width);
-                    svg.setAttribute('height', r.height);
-                    var src = new XMLSerializer().serializeToString(svg);
-                    var img = new Image();
-                    img.width = r.width;
-                    img.height = r.height;
-                    img.style.cssText = 'display:block;margin:0 auto 16px;width:' + r.width + 'px;height:' + r.height + 'px;max-width:none;';
-                    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src);
-                    svg.parentNode.replaceChild(img, svg);
-                });
-
                 try {
-                    if (document.fonts && document.fonts.ready) await document.fonts.ready;
-                    var w = host.offsetWidth, h = host.offsetHeight;
+
+                    /* Wait for fonts */
+                    if (document.fonts && document.fonts.ready) {
+                        await document.fonts.ready;
+                    }
+
+                    /* Wait for images */
+                    await waitForImages(host);
+
+                    /* Allow browser rendering */
+                    await new Promise(function (resolve) {
+                        requestAnimationFrame(function () {
+                            requestAnimationFrame(resolve);
+                        });
+                    });
+
+                    var w = host.offsetWidth;
+                    var h = host.offsetHeight;
+
+                    if (!w || !h) {
+                        throw new Error('Receipt dimensions are invalid.');
+                    }
+
+                    /* Render receipt for PDF */
                     var canvas = await html2canvas(host, {
                         scale: EXPORT_SCALE,
                         backgroundColor: EXPORT_BG,
                         useCORS: true,
+                        allowTaint: false,
                         logging: false,
                         width: w,
                         height: h,
-                        windowWidth: w
+                        windowWidth: w,
+                        windowHeight: h,
+                        scrollX: 0,
+                        scrollY: 0
                     });
 
-                    if (format === 'pdf') {
-                        // one page, same size as the receipt
-                        var pdf = new window.jspdf.jsPDF({ unit: 'pt', format: [w, h], orientation: w > h ? 'l' : 'p', compress: true });
-                        pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, w, h);
-                        pdf.save(FILE_NAME + '.pdf');
-                    } else {
-                        await new Promise(function (resolve) {
-                            canvas.toBlob(function (blob) { download(blob, FILE_NAME + '.png'); resolve(); }, 'image/png');
-                        });
+                    if (!canvas.width || !canvas.height) {
+                        throw new Error('Receipt canvas could not be generated.');
                     }
-                } catch (err) {
-                    console.error(err);
-                    alert('Sorry, we could not save the receipt. Please try again.');
+
+                    /* Create PDF */
+                    var pdf = new window.jspdf.jsPDF({
+                        unit: 'pt',
+                        format: [w, h],
+                        orientation: w > h ? 'l' : 'p',
+                        compress: true
+                    });
+
+                    pdf.addImage(
+                        canvas.toDataURL('image/png'),
+                        'PNG',
+                        0,
+                        0,
+                        w,
+                        h
+                    );
+
+                    /* Generate filename */
+                    var FILE_NAME = getPdfFileName();
+
+                    /* Download PDF */
+                    pdf.save(FILE_NAME + '.pdf');
+
                 } finally {
+
                     host.remove();
+
                 }
             }
 
+            /* ---------- Download Button ---------- */
+
             if (saveBtn) {
+
                 saveBtn.addEventListener('click', async function (e) {
+
                     e.preventDefault();
+
                     if (saveBtn.classList.contains('is-saving')) return;
+
                     var label = saveBtn.innerHTML;
+
                     saveBtn.classList.add('is-saving');
                     saveBtn.textContent = 'Downloading...';
-                    await saveReceipt();
-                    saveBtn.innerHTML = label;
-                    saveBtn.classList.remove('is-saving');
+
+                    try {
+
+                        await saveReceipt();
+
+                    } catch (err) {
+
+                        console.error('PDF Export Error:', err);
+                        console.error('Error details:', err.stack || err);
+
+                        alert(
+                            'Sorry, we could not save the PDF. ' +
+                            (err.message || 'Please try again.')
+                        );
+                    } finally {
+
+                        saveBtn.innerHTML = label;
+                        saveBtn.classList.remove('is-saving');
+
+                    }
                 });
             }
 
-            window.ReceiptStage = { print: print };
+            /* ---------- Receipt Stage ---------- */
+            window.ReceiptStage = {
+                print: print
+            };
+
             print();
+
         })();
     </script>
+
 </body>
 
 </html>
