@@ -237,7 +237,7 @@
         .device-controls {
             position: absolute;
             right: 2.4%;
-            bottom: 4%;
+            bottom: 2%;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -247,11 +247,11 @@
         .dv-btn {
             display: grid;
             place-items: center;
-            width: clamp(32px, calc(var(--w) * 0.052), 48px);
-            height: clamp(32px, calc(var(--w) * 0.052), 48px);
+            width: clamp(32px, calc(var(--w) * 0.052), 45px);
+            height: clamp(32px, calc(var(--w) * 0.052), 45px);
             padding: 0;
             color: #fff;
-            background: rgba(40, 40, 44, .72);
+            background-color: rgba(40, 40, 44, .72);
             border: 0;
             border-radius: 50%;
             cursor: pointer;
@@ -262,7 +262,6 @@
         
         .dv-btn:hover {
             background: rgba(70, 70, 76, .9);
-            transform: scale(1.08);
         }
         
         .dv-btn:focus-visible {
@@ -379,21 +378,35 @@
         .banner-video-slider .banner-video-box .img-desktop,
         .banner-video-slider .banner-video-box .img-mobile {
             max-width: 100%;
-            -webkit-clip-path: polygon(20% 0%, 20% 0%, 20% 100%, 40% 100%, 40% 0%, 40% 0%, 40% 100%, 60% 100%, 60% 0%, 60% 0%, 60% 100%, 80% 100%, 80% 0%, 80% 0%, 80% 100%, 100% 100%, 100% 0%, 100% 0%, 100% 100%, 20% 100%);
-            clip-path: polygon(20% 0%, 20% 0%, 20% 100%, 40% 100%, 40% 0%, 40% 0%, 40% 100%, 60% 100%, 60% 0%, 60% 0%, 60% 100%, 80% 100%, 80% 0%, 80% 0%, 80% 100%, 100% 100%, 100% 0%, 100% 0%, 100% 100%, 20% 100%);
+            -webkit-clip-path: polygon(10% 0%, 10% 0%, 10% 100%, 20% 100%, 20% 0%, 20% 0%, 20% 100%, 30% 100%, 30% 0%, 30% 0%, 30% 100%, 40% 100%, 40% 0%, 40% 0%, 40% 100%, 50% 100%, 50% 0%, 50% 0%, 50% 100%, 60% 100%, 60% 0%, 60% 0%, 60% 100%, 70% 100%, 70% 0%, 70% 0%, 70% 100%, 80% 100%, 80% 0%, 80% 0%, 50% 100%, 90% 100%, 90% 0%, 90% 0%, 90% 100%, 100% 100%, 100% 0%, 100% 0%, 100% 100%, 10% 100%);
+            clip-path: polygon(10% 0%, 10% 0%, 10% 100%, 20% 100%, 20% 0%, 20% 0%, 20% 100%, 30% 100%, 30% 0%, 30% 0%, 30% 100%, 40% 100%, 40% 0%, 40% 0%, 40% 100%, 50% 100%, 50% 0%, 50% 0%, 50% 100%, 60% 100%, 60% 0%, 60% 0%, 60% 100%, 70% 100%, 70% 0%, 70% 0%, 70% 100%, 80% 100%, 80% 0%, 80% 0%, 80% 100%, 90% 100%, 90% 0%, 90% 0%, 90% 100%, 100% 100%, 100% 0%, 100% 0%, 100% 100%, 10% 100%);
             transition: clip-path 1s ease-in-out, -webkit-clip-path 1s ease-in-out;
         }
         
         .banner-video-slider .slick-slide.slick-current .banner-video-box .img-desktop,
         .banner-video-slider .slick-slide.slick-current .banner-video-box .img-mobile,
         .banner-video-slider:not(.slick-initialized) .banner-video-slide:first-child .banner-video-box img {
-            -webkit-clip-path: polygon(0% 0%, 20% 0%, 20% 100%, 20% 100%, 20% 0%, 40% 0%, 40% 100%, 40% 100%, 40% 0%, 60% 0%, 60% 100%, 60% 100%, 60% 0%, 80% 0%, 80% 100%, 80% 100%, 80% 0%, 100% 0%, 100% 100%, 0% 100%);
-            clip-path: polygon(0% 0%, 20% 0%, 20% 100%, 20% 100%, 20% 0%, 40% 0%, 40% 100%, 40% 100%, 40% 0%, 60% 0%, 60% 100%, 60% 100%, 60% 0%, 80% 0%, 80% 100%, 80% 100%, 80% 0%, 100% 0%, 100% 100%, 0% 100%);
+            -webkit-clip-path: polygon(0% 0%, 10% 0%, 10% 100%, 10% 100%, 10% 0%, 20% 0%, 20% 100%, 20% 100%, 20% 0%, 30% 0%, 30% 100%, 30% 100%, 30% 0%, 40% 0%, 40% 100%, 40% 100%, 40% 0%, 50% 0%, 50% 100%, 50% 100%, 50% 0%, 60% 0%, 60% 100%, 60% 100%, 60% 0%, 70% 0%, 70% 100%, 70% 100%, 70% 0%, 80% 0%, 80% 100%, 80% 100%, 80% 0%, 90% 0%, 90% 100%, 90% 100%, 90% 0%, 100% 0%, 100% 100%, 0% 100%);
+            clip-path: polygon(0% 0%, 10% 0%, 10% 100%, 10% 100%, 10% 0%, 20% 0%, 20% 100%, 20% 100%, 20% 0%, 30% 0%, 30% 100%, 30% 100%, 30% 0%, 40% 0%, 40% 100%, 40% 100%, 40% 0%, 50% 0%, 50% 100%, 50% 100%, 50% 0%, 60% 0%, 60% 100%, 60% 100%, 60% 0%, 70% 0%, 70% 100%, 70% 100%, 70% 0%, 80% 0%, 80% 100%, 80% 100%, 80% 0%, 90% 0%, 90% 100%, 90% 100%, 90% 0%, 100% 0%, 100% 100%, 0% 100%)
         }
         
-        .banner-video-slider-wrap:not(.has-slick) .banner-video-slider:not(.slick-initialized) .banner-video-slide:not(:first-child) {
-            display: none !important;
+        .banner-video-slider-wrap:not(.has-slick) .banner-video-slider:not(.slick-initialized) .banner-video-slide:not(:first-child) {display: none !important;}
+
+        .testimonial-text {max-height: 240px;overflow: hidden;}
+
+        .testimonial-text.show-full {max-height: none;}
+        .read-more-btn {
+            display: none;
+            padding-top: 10px;
+            font-size: 15px;
         }
+        @media(max-width:768px){
+        .read-more-btn.show-readmore {
+            display: inline-block;
+        }
+        }
+        
+        
     </style>
 </head>
 
@@ -3158,8 +3171,8 @@
                                         <div class="testimonials-details">
                                             <div class="client-video-main">
                                                 <div class="client-f-video"></div>
-                                                <img src="assets/images/kv.png" class="img-fluid img-desktop" alt="#">
-                                                <img src="assets/images/Francine Zahra - Kindred Village.png" class="img-mobile">
+                                                <img src="https://www.appgurus.com.au/wp-content/uploads/2026/10/Francine-zahra-review.jpg" class="img-fluid img-desktop" alt="#">
+                                                <img src="https://www.appgurus.com.au/wp-content/uploads/2026/11/F-mobile.jpg" class="img-mobile">
                                                 <a href="#" data-bs-toggle="modal" data-bs-target="#videoModal" class="play-video">
                                                     <img src="assets/images/play-icon.svg" alt="#">
                                                 </a>
@@ -3187,7 +3200,7 @@
                                             <p class="font-we-md testimonial-text">We came to App Gurus with an idea and extremely basic wireframe of our concept. They provided priceless industry knowledge, transparency and understanding as part of the design and construction process. As a
                                                 startup with no app development or programming knowledge, the experience of App Gurus turned our idea into a polished, fully functioning product. The continuing support we have received after completion
                                                 of our app has been exceptional.</p>
-                                            <a href="javascript:void(0)" class="read-more-btn">Read More</a>
+                                                <a href="javascript:void(0)" class="read-more-btn">Read More</a>
 
                                         </div>
                                     </div>
@@ -3419,6 +3432,8 @@
                                             <p class="font-we-md testimonial-text">I moved to App Gurus in 2019 after using another company for a number of years and not being satisfied with the quality of work. The change was the best thing I ever did for my app. App Gurus actually listened
                                                 to exactly what I wanted out of my app and nothing was too hard for them - as well as their pricing was attractive. I would happily recommend App Gurus to anyone whether they are wanting a development done
                                                 from scratch or already have a product and they are not happy with their current service. I'm very excited about the future of my app knowing I have the backing of App Gurus if I need anything. </p>
+                                                <a href="javascript:void(0)" class="read-more-btn">Read More</a>
+                                                
                                         </div>
                                     </div>
                                 </div>
@@ -3610,49 +3625,111 @@
             </section>
 
             <section id="testimonial">
-                <div class="testimonial-sec padding-tb">
-                    <div class="container">
-                        <div class="section-title animatedParent animateOnce">
-                            <h2 class="delay-250 animated fadeInUpShort go">What Our Client's Say</h2>
-                        </div>
-                        <div class="section-back-title animatedParent animateOnce">
-                            <h2 class="delay-250 animated rotateInUpLeft">Testimonial</h2>
-                        </div>
-                        <div class="testimonial-main animatedParent animateOnce">
-                            <div class="testimonial-slider">
-                                <div class="testimonial-wrap animatedParent animateOnce">
-                                    <div class="testimonial-inner">
-                                        <div class="testimonial-img animated fadeInUpShort go">
-                                            <div class="person-img">
-                                                <img src="https://www.appgurus.com.au/wp-content/uploads/2026/10/Francine-Zahra.png" alt="Testimonials Img">
+                <div class="testimonials-sec padding-tb">
+                            <div class="container">
+                                <div class="section-title">
+                                    <h2 class="delay-250 animated fadeInUpShort go">WHAT CLIENTS SAYS</h2>
+                                </div>
+                                <div class="testimonials_top_row">
+                                    <div class="testimonials-tcol">
+                                        <div class="review_logo_rating">
+                                            <div class="review__logo">
+                                                <svg id="clutch-co-vector-logo" xmlns="http://www.w3.org/2000/svg" width="86.771" height="24.643" viewBox="0 0 86.771 24.643"> <path id="Path_2418" data-name="Path 2418" d="M177,235.9h3.991v24.643H177Z" transform="translate(-154.44 -235.9)"/> <path id="Path_2419" data-name="Path 2419" d="M235.933,299.951a3.87,3.87,0,0,1-4.165,4.165c-2.43,0-2.777-2.256-2.777-3.471V291.1H225v9.371a7.328,7.328,0,0,0,2.082,5.553,6.282,6.282,0,0,0,4.686,1.735,6.06,6.06,0,0,0,4.165-1.388v1.388h3.992V291.1h-3.992Z" transform="translate(-195.498 -283.117)"/> <path id="Path_2420" data-name="Path 2420" d="M341.142,249.1H337.15v6.074H334.2v3.818h2.95v12.842h3.991V258.992h2.95v-3.818h-2.95Z" transform="translate(-288.906 -247.191)"/> <path id="Path_2421" data-name="Path 2421" d="M419.2,300.674a5.479,5.479,0,0,1-3.3,1.215,4.6,4.6,0,0,1-4.686-4.859,4.464,4.464,0,0,1,4.686-4.686,4.581,4.581,0,0,1,3.3,1.215l.521.521,2.777-2.6-.694-.521a8.9,8.9,0,0,0-5.9-2.256,8.5,8.5,0,0,0,0,17.007,8.9,8.9,0,0,0,5.9-2.256l.694-.521-2.777-2.777Z" transform="translate(-351.52 -281.064)"/> <path id="Path_2422" data-name="Path 2422" d="M537.148,245.271a5.508,5.508,0,0,0-4.339-1.735,5.219,5.219,0,0,0-3.818,1.388V235.9H525v24.643h3.992v-9.2c0-3.818,2.6-4.165,3.644-4.165,2.43,0,2.256,2.256,2.256,3.471v9.718h3.991v-9.545C538.883,248.569,538.363,246.486,537.148,245.271Z" transform="translate(-452.112 -235.9)"/> <ellipse id="Ellipse_48" data-name="Ellipse 48" cx="2.777" cy="2.777" rx="2.777" ry="2.777" transform="translate(61.434 13.363)" fill="#ef4335"/> <path id="Path_2423" data-name="Path 2423" d="M38.007,259.576a8.138,8.138,0,0,1-5.727,2.256c-4.339,0-7.462-3.471-7.462-8.157s3.124-8.156,7.636-8.156a8.166,8.166,0,0,1,5.727,2.43l.521.521,2.6-2.6-.521-.521a11.687,11.687,0,0,0-8.33-3.471C25.859,241.7,21,246.908,21,253.676s4.859,11.974,11.28,11.974a11.4,11.4,0,0,0,8.33-3.471l.521-.521-2.6-2.6Z" transform="translate(-21 -241.007)"/> </svg>
                                             </div>
-                                            <div class="testimonials_person_info">
-                                                <span class="name">Francine Zahra</span> <br>
-                                                <span class="company_name">Kindred Village / Founder</span>
+                                            <div class="review_rating_main">
+                                                <div class="review_rating">
+                                                    <span class="star-main"><i class="fa fa-star" aria-hidden="true"></i></span>
+                                                    <span class="star-main"><i class="fa fa-star" aria-hidden="true"></i></span>
+                                                    <span class="star-main"><i class="fa fa-star" aria-hidden="true"></i></span>
+                                                    <span class="star-main"><i class="fa fa-star" aria-hidden="true"></i></span>
+                                                    <span class="star-main"><i class="fa fa-star" aria-hidden="true"></i></span>
+                                                </div>
+                                                <span class="rr_subtext">25 Reviews</span>
                                             </div>
                                         </div>
-                                        <div class="testimonial-content">
-                                            <div class="testimonial-text animated fadeInUpShort go mb-0">
-                                                <p class="d-none">App Gurus developed a custom made members only app with a custom web admin portal. This app featured an interactive shift calendars, live newsletters and allows members to update their details directly in
-                                                    the app. Our members love the app and use it easily and regularly.</p>
-                                                <div class="testimonials-details ">
-                                                    <div class="client-video-main">
-                                                        <div class="client-f-video"></div>
-                                                        <img src="assets/images/kv.png" class="img-fluid img-desktop" alt="#">
-                                                        <img src="assets/images/Francine Zahra - Kindred Village.png" class="img-mobile">
-                                                        <a href="#" data-bs-toggle="modal" data-bs-target="#videoModal" class="play-video">
-                                                            <img src="assets/images/play-icon.svg" alt="#">
-                                                        </a>
-                                                    </div>
-                                                </div>
+                                        <div class="testimonials-tcol_right">
+                                            <span class="font-we-bl">Top Rated</span><br>
+                                            <span class="rr_subtext">The highest quality results and client satisfaction</span>
+                                        </div>
+                                    </div>
+                                    <div class="testimonials-tcol">
+                                        <div class="review_logo_rating">
+                                            <div class="review__logo">
+                                                <svg id="goodfirms-white-logo-_11_" data-name="goodfirms-white-logo-(11)" xmlns="http://www.w3.org/2000/svg" width="161.193" height="24.028" viewBox="0 0 161.193 24.028"> <path id="Shape" d="M9.878,8.45S8.544,8.317,8.544,9.506v5.28h8.81v1.585a.757.757,0,0,1-.8.792H8.544v6.865h9.611s5.819-.9,5.873-6.865V8.45ZM23.76,0H6.407C.133,1.478,0,6.627,0,6.627v17.4H6.675V8.186A1.627,1.627,0,0,1,8.009,6.6H23.761V0ZM46.669,19.048c-.458.306-.8.53-1.035.673a18.528,18.528,0,0,1-2.428,1.264,7.865,7.865,0,0,1-2.946.673,10.618,10.618,0,0,1-7.506-2.774,9.092,9.092,0,0,1-3-6.993,10.147,10.147,0,0,1,2.707-7.056,8.542,8.542,0,0,1,6.589-2.977,11.081,11.081,0,0,1,3.423.572,9.472,9.472,0,0,1,3.8,2.181L44.539,6.528a6.683,6.683,0,0,0-2.807-1.57,9.778,9.778,0,0,0-2.767-.366,5.733,5.733,0,0,0-4.558,2.181,7.945,7.945,0,0,0-1.831,5.24,6.585,6.585,0,0,0,2.089,5,7.409,7.409,0,0,0,5.315,2,5.428,5.428,0,0,0,2.747-.835c.777-.592,1.175-.878,1.195-.9v-4.18H38.109l.835-2.61h7.724Zm17.558-5.1a7.254,7.254,0,0,1-2.15,5.24,7.3,7.3,0,0,1-10.451.041,7.082,7.082,0,0,1-2.19-5.261,7.547,7.547,0,0,1,2.09-5.3,6.685,6.685,0,0,1,5.116-2.243,7.338,7.338,0,0,1,7.585,7.524Zm-2.728.041a4.784,4.784,0,0,0-1.373-3.467,4.508,4.508,0,0,0-3.4-1.428,4.232,4.232,0,0,0-3.245,1.469,4.828,4.828,0,0,0-1.334,3.364A4.724,4.724,0,0,0,53.5,17.315a4.466,4.466,0,0,0,3.364,1.427,4.377,4.377,0,0,0,3.246-1.407A4.578,4.578,0,0,0,61.5,13.991Zm20.046-.041a7.254,7.254,0,0,1-2.15,5.24,7.3,7.3,0,0,1-10.451.041,7.087,7.087,0,0,1-2.19-5.261,7.547,7.547,0,0,1,2.09-5.3A6.686,6.686,0,0,1,73.96,6.426a7.338,7.338,0,0,1,7.585,7.524Zm-2.728.041a4.784,4.784,0,0,0-1.373-3.467A4.508,4.508,0,0,0,74.04,9.1,4.232,4.232,0,0,0,70.8,10.565a4.828,4.828,0,0,0-1.334,3.364,4.72,4.72,0,0,0,1.355,3.386,4.462,4.462,0,0,0,3.364,1.427,4.377,4.377,0,0,0,3.245-1.407,4.578,4.578,0,0,0,1.394-3.343ZM97.57,21.005l-2.508.388V18.966l-.538.611a6.586,6.586,0,0,1-1.593,1.1,6.435,6.435,0,0,1-2.727.592,6.56,6.56,0,0,1-4.977-2.163A7.286,7.286,0,0,1,83.2,13.95a7.63,7.63,0,0,1,2.01-5.3,6.372,6.372,0,0,1,4.917-2.2A7.055,7.055,0,0,1,93.031,7a4.932,4.932,0,0,1,1.493,1.041c.14.183.279.387.419.57V2.245l2.666-.388Zm-2.349-6.872a4.907,4.907,0,0,0-1.453-3.609,4.5,4.5,0,0,0-3.324-1.489,4.329,4.329,0,0,0-3.364,1.407,4.79,4.79,0,0,0-1.215,3.283,5.2,5.2,0,0,0,1.254,3.588A4.069,4.069,0,0,0,90.3,18.721a4.95,4.95,0,0,0,3.384-1.3,4.244,4.244,0,0,0,1.533-3.284ZM111.644,4.9h-7.465V9.974h5.792v2.61h-5.792v8.4l-2.906.428V2.265h9.793Zm5.992-1.49-1.792,2.263-1.712-2.263,1.811-2.243Zm-.538,17.6-2.667.367V7.2l2.667-.407V21.006ZM129.142,6.65l-1.254,2.895a3.518,3.518,0,0,0-.5-.04,5.089,5.089,0,0,0-.777.061,3.056,3.056,0,0,0-.835.286,3.256,3.256,0,0,0-1.453,1.57,6.35,6.35,0,0,0-.7,2.917v6.648l-2.666.428V7.2l2.468-.449V9.708c.318-.51.657-1.019.975-1.549A3.946,3.946,0,0,1,126,7.016a12.53,12.53,0,0,1,3.145-.366Zm19.865,14.355-2.667.388V11.666a2.721,2.721,0,0,0-.6-1.958,2.378,2.378,0,0,0-1.772-.612,2.35,2.35,0,0,0-2.129,1.162,3.25,3.25,0,0,0-.5,1.672v9.054l-2.667.49V11.727A2.957,2.957,0,0,0,138.1,9.77a2,2,0,0,0-1.593-.674h-.259a2.12,2.12,0,0,0-2.031,1.183,4.751,4.751,0,0,0-.477,2.263v8.442l-2.767.49V7.2l2.487-.428V8.587a5.622,5.622,0,0,1,.817-1.019,3.527,3.527,0,0,1,2.487-1,4.378,4.378,0,0,1,2.368.51,4.391,4.391,0,0,1,1.334,1.672,4.373,4.373,0,0,1,3.922-2.182,4.289,4.289,0,0,1,3.642,1.55,6.13,6.13,0,0,1,.976,3.772Zm12.186-4.3a4.179,4.179,0,0,1-1.373,3.222,4.861,4.861,0,0,1-3.465,1.264,5.6,5.6,0,0,1-2.847-.735,5.323,5.323,0,0,1-1.911-1.692l1.872-1.672a3.684,3.684,0,0,0,.378.489,3.393,3.393,0,0,0,2.508,1.081,2.284,2.284,0,0,0,1.593-.53,1.832,1.832,0,0,0,.578-1.469q0-1.069-1.373-1.468-2.719-.826-2.927-.918a5.066,5.066,0,0,1-1.812-1.387,3.994,3.994,0,0,1-.636-2.365,3.972,3.972,0,0,1,1.354-3.058,4.59,4.59,0,0,1,3.2-1.2,5.42,5.42,0,0,1,2.609.633A4.45,4.45,0,0,1,160.655,8.3l-1.593,1.732a5.847,5.847,0,0,0-.776-.652,3.225,3.225,0,0,0-1.831-.673,2.392,2.392,0,0,0-1.374.366,1.571,1.571,0,0,0-.637,1.347,1.386,1.386,0,0,0,.618,1.264,8.572,8.572,0,0,0,2.309.733,5.441,5.441,0,0,1,2.767,1.469A3.734,3.734,0,0,1,161.193,16.7Z" transform="translate(0)" fill="#3a7af3"/> </svg>
                                             </div>
-
+                                        </div>
+                                        <div class="testimonials-tcol_right">
+                                            <span class="font-we-bl">Excellent mobile</span><br>
+                                            <span class="rr_subtext">Top App Development Companies in Brisbane 2021</span>
+                                        </div>
+                                    </div>
+                                    <div class="testimonials-tcol">
+                                        <div class="review_logo_rating">
+                                            <div class="review__logo">
+                                                <svg id="Group_4330" data-name="Group 4330" xmlns="http://www.w3.org/2000/svg" width="86.771" height="28.323" viewBox="0 0 86.771 28.323"> <path id="Path_2424" data-name="Path 2424" d="M10.684,0h.772a10.529,10.529,0,0,1,7.207,3.043c-.7.713-1.412,1.4-2.1,2.111A7.874,7.874,0,0,0,3.346,9.9a8.1,8.1,0,0,0,1.762,6.26,7.792,7.792,0,0,0,5.678,2.8,7.558,7.558,0,0,0,5.649-1.936A6.166,6.166,0,0,0,18.312,13c-2.417,0-4.833.015-7.25,0V10H21.239a10.317,10.317,0,0,1-2.679,9.143,9.95,9.95,0,0,1-6.187,2.781,11.364,11.364,0,0,1-6.508-1.281,11.2,11.2,0,0,1-5.2-5.925A10.734,10.734,0,0,1,.594,7.454a11.084,11.084,0,0,1,4-5.314A11.43,11.43,0,0,1,10.684,0Z" transform="translate(0.003)" fill="#3780ff"/> <path id="Path_2425" data-name="Path 2425" d="M474.4,5.2h3.116V25.99c-1.034,0-2.082.015-3.116-.015C474.414,19.06,474.4,12.13,474.4,5.2Z" transform="translate(-405.333 -4.443)" fill="#38b137"/> <path id="Path_2426" data-name="Path 2426" d="M159.993,53.942a7.315,7.315,0,0,1,5.59,1.194,6.838,6.838,0,0,1,2.752,4.368,7.04,7.04,0,0,1-7.4,8.444,7.085,7.085,0,0,1-5.3-2.839,7.278,7.278,0,0,1-.961-6.61,6.909,6.909,0,0,1,5.314-4.557m.437,2.766a3.914,3.914,0,0,0-2.038,1.3,4.618,4.618,0,0,0,.233,6.013,3.877,3.877,0,0,0,3.465,1.077A3.921,3.921,0,0,0,164.8,63.1a4.6,4.6,0,0,0-.786-5.474A3.928,3.928,0,0,0,160.43,56.708Z" transform="translate(-131.821 -45.978)" fill="#fa3913"/> <path id="Path_2427" data-name="Path 2427" d="M266.02,53.936a7.078,7.078,0,0,1,6.93,11.4,7.2,7.2,0,0,1-11.283-.233,7.347,7.347,0,0,1-.917-6.755,6.915,6.915,0,0,1,5.27-4.411m.437,2.766a3.981,3.981,0,0,0-2.038,1.281,4.624,4.624,0,0,0,.16,5.955,3.9,3.9,0,0,0,3.552,1.15,3.994,3.994,0,0,0,2.708-1.995,4.629,4.629,0,0,0-.815-5.489A3.9,3.9,0,0,0,266.456,56.7Z" transform="translate(-222.415 -45.972)" fill="#fcbd06"/> <path id="Path_2428" data-name="Path 2428" d="M369.374,54.778a5.952,5.952,0,0,1,5.707-.437,5.438,5.438,0,0,1,1.485,1.092c.015-.393,0-.8.015-1.208.975.015,1.951,0,2.941.015V67.08a7.673,7.673,0,0,1-1.907,5.4A6.94,6.94,0,0,1,371.63,74.2a6.77,6.77,0,0,1-5.1-4.062c.873-.422,1.791-.757,2.693-1.15a4,4,0,0,0,2.839,2.446,3.773,3.773,0,0,0,3.64-1.165,5.822,5.822,0,0,0,.859-3.975,5.168,5.168,0,0,1-2.373,1.456,6.4,6.4,0,0,1-5.809-1.5,7.167,7.167,0,0,1,.99-11.472m3.014,1.864a3.83,3.83,0,0,0-2.286,1.325,4.645,4.645,0,0,0,.015,5.838,3.809,3.809,0,0,0,3.276,1.339,3.7,3.7,0,0,0,2.781-1.849,4.914,4.914,0,0,0-.495-5.5A3.583,3.583,0,0,0,372.387,56.641Z" transform="translate(-312.68 -45.97)" fill="#3780ff"/> <path id="Path_2429" data-name="Path 2429" d="M508.545,55.467a6.571,6.571,0,0,1,6.682-1.325,7.521,7.521,0,0,1,4.164,4.906c-3.159,1.31-6.3,2.606-9.463,3.916a3.754,3.754,0,0,0,2.009,1.893,4.078,4.078,0,0,0,3.844-.553,6.2,6.2,0,0,0,1.077-1.15c.8.539,1.6,1.063,2.4,1.6a7.128,7.128,0,0,1-11.254.713,7.463,7.463,0,0,1,.539-10M510.1,58.16a4.156,4.156,0,0,0-.684,2.446q3.167-1.31,6.333-2.635a2.619,2.619,0,0,0-2.053-1.441A3.72,3.72,0,0,0,510.1,58.16Z" transform="translate(-432.62 -45.916)" fill="#fa3913"/> </svg>
+                                            </div>
+                                            <div class="review_rating_main">
+                                                <div class="review_rating">
+                                                    <span class="star-main"><i class="fa fa-star" aria-hidden="true"></i></span>
+                                                    <span class="star-main"><i class="fa fa-star" aria-hidden="true"></i></span>
+                                                    <span class="star-main"><i class="fa fa-star" aria-hidden="true"></i></span>
+                                                    <span class="star-main"><i class="fa fa-star" aria-hidden="true"></i></span>
+                                                    <span class="star-main"><i class="fa fa-star" aria-hidden="true"></i></span>
+                                                </div>
+                                                <span class="rr_subtext">25 Reviews</span>
+                                            </div>
+                                        </div>
+                                        <div class="testimonials-tcol_right">
+                                            <span class="font-we-bl">Top Rated</span><br>
+                                            <span class="rr_subtext">The highest quality results and client satisfaction</span>
                                         </div>
                                     </div>
                                 </div>
+                                <div class="testimonials_slider_main">
+                                    <!-- <div class="testimonials--slider main-slider"> -->
+                                        <div class="testimonials--slide">
+                                            <div class="row">
+                                                <div class="col-lg-5 col-md-12 col-sm-12 col-12 d-flex justify-content-center">
+                                                    <div class="testimonials--info--left">
+                                                        <div class="testimonials--img">
+                                                            <img src="assets/images/francine-zahra.webp" alt="#">
+                                                        </div>
+                                                        <div class="testimonials_person_info">
+                                                            <span class="name">Francine Zahra</span> <br>
+                                                            <span class="company_name">Kindred Village / Founder</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+        
+                                                <!-- <div class="col-lg-7 col-md-12 col-sm-12 col-12 ">
+                                                    <div class="testimonials-details">
+                                                        <div class="client-video-main">
+                                                            <div class="client-f-video"></div>
+                                                            <img src="https://www.appgurus.com.au/wp-content/uploads/2026/12/kv.webp" class="img-fluid img-desktop" alt="#">
+                                                            <img src="https://www.appgurus.com.au/wp-content/uploads/2026/12/Francine-Zahra-Kindred-Village.webp" class="img-mobile">
+                                                            <a href="#" class="play-video" data-bs-toggle="modal" data-bs-target="#videoModal" data-video="https://www.appgurus.com.au/wp-content/uploads/2026/10/Francine-Zahra-Kindred-Village.mp4" aria-label="Play testimonial video" tabindex="0">
+                                                                <img src="https://www.appgurus.com.au/wp-content/themes/appgurus/updatedAssets/images/play-icon.svg" alt="Play video">
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </div> -->
+                                                <div class="col-lg-7 col-md-12 col-sm-12 col-12">
+                                                    <div class="testimonials-details">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="31.5" viewBox="0 0 36 31.5"> <path id="Icon_awesome-quote-right" data-name="Icon awesome-quote-right" d="M32.625,2.25h-9A3.376,3.376,0,0,0,20.25,5.625v9A3.376,3.376,0,0,0,23.625,18H29.25v4.5a4.5,4.5,0,0,1-4.5,4.5h-.562A1.683,1.683,0,0,0,22.5,28.688v3.375a1.683,1.683,0,0,0,1.688,1.688h.563A11.247,11.247,0,0,0,36,22.5V5.625A3.376,3.376,0,0,0,32.625,2.25Zm-20.25,0h-9A3.376,3.376,0,0,0,0,5.625v9A3.376,3.376,0,0,0,3.375,18H9v4.5A4.5,4.5,0,0,1,4.5,27H3.938A1.683,1.683,0,0,0,2.25,28.688v3.375A1.683,1.683,0,0,0,3.938,33.75H4.5A11.247,11.247,0,0,0,15.75,22.5V5.625A3.376,3.376,0,0,0,12.375,2.25Z" transform="translate(0 -2.25)"/> </svg>
+                                                        <p class="font-we-md testimonial-text">We came to App Gurus with an idea and extremely basic wireframe of our concept. They provided priceless industry knowledge, transparency and understanding as part of the design and construction process. As a
+                                                            startup with no app development or programming knowledge, the experience of App Gurus turned our idea into a polished, fully functioning product. The continuing support we have received after completion
+                                                            of our app has been exceptional.</p>
+                                                        <a href="javascript:void(0)" class="read-more-btn">Read More</a>
+            
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+        
+                                    <!-- </div> -->
+        
+                                </div>
                             </div>
-                        </div>
-                    </div>
                 </div>
             </section>
 
@@ -4613,56 +4690,6 @@
         window.open(url.toString(), "_blank", "noopener,noreferrer");
     });
 </script> -->
-
-<script>
-    $(function() {
-
-        function readMore() {
-            $(".testimonial-text").each(function() {
-                var $btn = $(this).next(".read-more-btn");
-                var isMobile = $(window).width() <= 575;
-
-                $btn.toggleClass("show-readmore", isMobile && this.scrollHeight > 240);
-
-                if (!isMobile || this.scrollHeight <= 240) {
-                    $(this).removeClass("show-full");
-                    $btn.text("Read More");
-                }
-            });
-        }
-
-        readMore();
-
-        $(window).on("load resize", readMore);
-
-        $(document).on("click", ".read-more-btn", function() {
-            var $text = $(this).prev(".testimonial-text");
-            $text.toggleClass("show-full");
-            $(this).text($text.hasClass("show-full") ? "Read Less" : "Read More");
-        });
-
-    });
-</script>
-
-<script>
-    $('.banner-video-slider').slick({
-        dots: true,
-        focusOnSelect: true,
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        speed: 2000,
-        autoplay: true,
-        autoplaySpeed: 3000,
-        arrows: false,
-        fade: true,
-        responsive: [{
-            breakpoint: 992,
-            settings: {
-                dots: false,
-            }
-        }]
-    });
-</script>
 
 <script>
     (function() {

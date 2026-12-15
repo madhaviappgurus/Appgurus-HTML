@@ -1226,3 +1226,56 @@ $(function () {
   $(window).on('scroll resize', checkSections);
   checkSections();
 });
+
+
+// Banner video slider - 10/12/26
+$('.banner-video-slider').slick({
+    dots: true,
+    focusOnSelect: true,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    speed: 2000,
+    autoplay: true,
+    autoplaySpeed: 3000,
+    arrows: false,
+    fade: true,
+    responsive: [{
+        breakpoint: 992,
+        settings: {
+            dots: false,
+        }
+    }]
+});
+
+// Read more js for testimonial 
+$(function () {
+    var maxHeight = 240, timer;
+
+    function update() {
+        $(".testimonial-text").each(function () {
+            var $t = $(this), $b = $t.siblings(".read-more-btn").first();
+            if (!$b.length || !this.scrollHeight) return;
+            var over = this.scrollHeight > maxHeight;
+            $b.toggleClass("show-readmore", over);
+            if (!over) $t.removeClass("show-full");
+        });
+    }
+
+    function debounced() {
+        clearTimeout(timer);
+        timer = setTimeout(update, 50);
+    }
+
+    update();
+    $(window).on("load resize", debounced);
+
+    $(document).on("click", ".read-more-btn", function () {
+        var $t = $(this).siblings(".testimonial-text").first();
+        var open = $t.toggleClass("show-full").hasClass("show-full");
+        $(this).text(open ? "Read Less" : "Read More");
+    });
+
+    new MutationObserver(debounced).observe(document.body, {
+        childList: true, characterData: true, subtree: true
+    });
+});
