@@ -21,577 +21,105 @@
     <!-- =================== /WEB CSS EOC ==================== -->
 
     <style type="text/css">
-        .show_hide {
-            display: none;
-        }
-
-        .container {
-            max-width: 1160px;
-        }
-
-        .thank-you-sec {
-            background: #FFF8F0;
-        }
+        .show_hide { display: none; }
+        .container{max-width: 1160px;}
+        .thank-you-sec { background: #FFF8F0; }
 
         /* .thank-you-sec .thank-you-wp{min-height:calc(100vh - 300px);padding:180px 0px;position:relative;}*/
-        .thank-you-sec .thank-you-wp {
-            min-height: 100vh;
-            padding: 50px;
-            position: relative;
-            /* display: flex; */
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: 24px;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .thank-you-sec .thank-you-wp .social-media-ty {
-            /* position: absolute;
+        .thank-you-sec .thank-you-wp { min-height: 100vh; padding: 50px; position: relative;            /* display: flex; */ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; justify-content: center; }
+        .thank-you-sec .thank-you-wp .social-media-ty {            /* position: absolute;
                 left: 0px;
                 right: 0px;
                 bottom: 0px; */
-            padding: 50px 0 50px;
-        }
-
-        .social-media-ty {
-            text-align: center;
-        }
-
-        .social-media-ty p {
-            font-size: 20px;
-            color: #000;
-            margin-bottom: 5px;
-            line-height: 25px;
-            font-weight: 500;
-        }
-
-        .social-media-ty ul.social-link {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .social-media-ty ul.social-link li {
-            display: inline-block;
-            margin: 15px;
-        }
-
-        .thank-you-contant {
-            text-align: center;
-        }
-
-        .thank-you-text h2.orange_text {
-            font-size: 48px;
-            line-height: 58px;
-            color: #F05D27 !important;
-            margin: 30px 0px 10px;
-        }
-
-        .thank-you-icon img {
-            max-width: 75px;
-        }
-
-        .thank-you-text p {
-            font-size: 24px;
-            margin-bottom: 0px;
-            color: #000;
-        }
-
-        .thank-you-text p {
-            font-size: 18px;
-            margin-bottom: 0px;
-            color: #000;
-            line-height: 26px;
-            font-weight: 400;
-        }
-
+        padding: 50px 0 50px; }
+        .social-media-ty { text-align: center; }
+        .social-media-ty p { font-size: 20px; color: #000; margin-bottom: 5px; line-height: 25px; font-weight: 500; }
+        .social-media-ty ul.social-link { display: flex; align-items: center; justify-content: center; }
+        .social-media-ty ul.social-link li { display: inline-block; margin: 15px; }
+        .thank-you-contant { text-align: center; }
+        .thank-you-text h2.orange_text { font-size: 48px; line-height: 58px; color: #F05D27 !important; margin: 30px 0px 10px; }
+        .thank-you-icon img { max-width: 75px; }
+        .thank-you-text p { font-size: 24px; margin-bottom: 0px; color: #000; }
+        .thank-you-text p { font-size: 18px; margin-bottom: 0px; color: #000; line-height: 26px; font-weight: 400; }
         @media (max-width:767.98px) {
-            .thank-you-icon img {
-                max-width: 55px;
-            }
-
-            .thank-you-text h2.orange_text {
-                font-size: 38px;
-                line-height: 50px;
-                margin: 25px 0px 5px;
-            }
-
-            .thank-you-text p {
-                font-size: 18px;
-            }
-
-            .social-media-ty p {
-                font-size: 18px;
-            }
+            .thank-you-icon img { max-width: 55px; }
+            .thank-you-text h2.orange_text { font-size: 38px; line-height: 50px; margin: 25px 0px 5px; }
+            .thank-you-text p { font-size: 18px; }
+            .social-media-ty p { font-size: 18px; }
         }
 
         /* Printed Animation CSS */
-        .ty-stage {
-            margin: 0 auto;
-        }
-
-        .ty-phone {
-            position: relative;
-            width: 340px;
-            height: 700px;
-            border-radius: 58px;
-            padding: 11px;
-            margin-top: -50px;
-            /* background: linear-gradient(145deg, #3a3a45, #15151b 40%, #2b2b35);
-            box-shadow: 0 0 0 2px #0b0b0f, inset 0 0 0 2px #4a4a57, 0 40px 70px -20px rgba(80, 40, 10, .45), 0 14px 24px -10px rgba(80, 40, 10, .3); */
-        }
-
-        .ty-phone::before,
-        .ty-phone::after {
-            content: "";
-            position: absolute;
-            width: 4px;
-            /* background: #23232b; */
-            border-radius: 3px;
-        }
-
-        .ty-phone::before {
-            left: -4px;
-            top: 130px;
-            height: 56px;
-            /* box-shadow: 0 74px 0 #23232b; */
-        }
-
-        .ty-phone::after {
-            right: -4px;
-            top: 170px;
-            height: 84px;
-        }
-
-        .ty-screen {
-            position: relative;
-            height: 100%;
-            border-radius: 48px;
-            /* background: #f1ebe4; */
-            /* overflow: hidden; */
-            isolation: isolate;
-        }
-
-        .ty-island {
-            position: absolute;
-            z-index: 21;
-            top: 11px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 28px;
-            border-radius: 20px;
-            /* background: #050507; */
-        }
-
-        .ty-statusbar {
-            position: absolute;
-            z-index: 20;
-            inset: 0 0 auto 0;
-            height: 48px;
-            display: flex;
-            display: none;
-            justify-content: space-between;
-            align-items: center;
-            padding: 6px 30px 0 34px;
-            font: 600 14px "Graphik", system-ui, -apple-system, sans-serif;
-            color: #111;
-            background: linear-gradient(#f1ebe4 70%, rgba(241, 235, 228, 0));
-        }
-
-        .ty-statusbar .icons {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-        }
-
-        .ty-slot {
-            position: absolute;
-            top: 50px;
-            left: 0;
-            right: 0;
-            height: 80px;
-            border-radius: 30px;
-            background: linear-gradient(#2a2a2e, #0c0c0e);
-            /* box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .12); */
-        }
-
-        .ty-slot::after {
-            content: "";
-            position: absolute;
-            pointer-events: none;
-            z-index: 9;
-            border-radius: 8px;
-            top: 48px;
-            height: 14px;
-            /* background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0)); */
-            /* background: linear-gradient(#8a8a90 0%, #4a4a50 55%, #26262a 100%); */
-            /* box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 2px 3px rgba(0, 0, 0, .4); */
-            right: 12px;
-            left: 12px;
-            border: 4px solid #5c5b5b;
-        }
-
-        .ty-slot::before {
-            content: "";
-            position: absolute;
-            pointer-events: none;
-            z-index: 11;
-            border-radius: 0;
-            top: 34px;
-            height: 16px;
-            background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0));
-            right: 17px;
-            left: 18px;
-            opacity: 0;
-        }
-
-        .ty-scroller {
-            position: absolute;
-            z-index: 10;
-            top: 104px;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            /* overflow-y: auto;
-            overflow-x: hidden; */
-            padding: 0 22px 110px;
-            scrollbar-width: none;
-        }
-
-        .ty-scroller::-webkit-scrollbar {
-            display: none;
-        }
-
-        .rc-wrap {
-            transition: transform .9s cubic-bezier(.6, -.2, .7, 1), opacity .9s;
-            position: relative;
-        }
-
-        .rc-wrap::before {
-            background: linear-gradient(rgb(0 0 0 / .6), rgba(0, 0, 0, 0));
-            content: "";
-            position: absolute;
-            right: 0px;
-            left: 0;
-            z-index: 1;
-            top: 0px;
-            height: 12px;
-        }
-
-        .rc-wrap.torn {
-            transform: translateY(130%) rotate(2.5deg);
-            opacity: 0;
-        }
-
-        .rc-paper {
-            background: #fff;
-            font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-            color: #111;
-            padding: 0 16px;
-            border-radius: 4px 4px 0 0;
-            box-shadow: 0 10px 24px 0 rgba(0, 0, 0, .14), 0 0 10px rgba(0, 0, 0, .12);
-            transition: all .4s ease;
-        }
-
-        .rc-end {
-            height: 0;
+        .ty-stage { margin: 0 auto; }
+        .ty-phone { position: relative; width: 340px; height: 700px; border-radius: 58px; padding: 11px; background: linear-gradient(145deg, #3a3a45, #15151b 40%, #2b2b35); box-shadow: 0 0 0 2px #0b0b0f, inset 0 0 0 2px #4a4a57, 0 40px 70px -20px rgba(80, 40, 10, .45), 0 14px 24px -10px rgba(80, 40, 10, .3); }
+        .ty-phone::before, .ty-phone::after { content: ""; position: absolute; width: 4px; background: #23232b; border-radius: 3px; }
+        .ty-phone::before { left: -4px; top: 130px; height: 56px; box-shadow: 0 74px 0 #23232b; }
+        .ty-phone::after { right: -4px; top: 170px; height: 84px; }
+        .ty-screen { position: relative; height: 100%; border-radius: 48px; background: #f1ebe4; overflow: hidden; isolation: isolate; }
+        .ty-island { position: absolute; z-index: 21; top: 11px; left: 50%; transform: translateX(-50%); width: 100px; height: 28px; border-radius: 20px; background: #050507; }
+        .ty-statusbar { position: absolute; z-index: 20; inset: 0 0 auto 0; height: 48px; display: flex; justify-content: space-between; align-items: center; padding: 6px 30px 0 34px; font: 600 14px "Graphik", system-ui, -apple-system, sans-serif; color: #111; background: linear-gradient(#f1ebe4 70%, rgba(241, 235, 228, 0)); }
+        .ty-statusbar .icons { display: flex; gap: 6px; align-items: center; }
+        .ty-slot { position: absolute; top: 56px; left: 8px; right: 8px; height: 26px; border-radius: 14px; background: linear-gradient(#2a2a2e, #0c0c0e); box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .12); }
+        .ty-slot::after { content: ""; position: absolute; pointer-events: none; z-index: 9; border-radius: 10px; top: 10px; height: 16px; background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0)); right: 4px; left: 4px; }
+        .ty-scroller { position: absolute; z-index: 5; top: 68px; left: 0; right: 0; bottom: 0; overflow-y: auto; overflow-x: hidden; padding: 0 16px 110px; scrollbar-width: none; }
+        .ty-scroller::-webkit-scrollbar { display: none; }
+        .rc-wrap {transition: transform .9s cubic-bezier(.6, -.2, .7, 1), opacity .9s;}
+        .rc-wrap.torn { transform: translateY(130%) rotate(2.5deg); opacity: 0; }
+        .rc-paper { background: #fff; font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #111; padding: 0 18px; border-radius: 8px 9px 0 0; box-shadow: 0 10px 24px 0 rgba(0, 0, 0, .14), 0 0 10px rgba(0, 0, 0, .12); transition: all .4s ease}
+        .rc-end { 
+            height: 0; 
             overflow: hidden;
-            transition: all .2s ease;
-            background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'><polygon points='0,0 12,0 6,9' fill='%23fff'/></svg>") repeat-x;
+            transition: all .2s ease; 
+            background:  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'><polygon points='0,0 12,0 6,9' fill='%23fff'/></svg>") repeat-x;
         }
-
-        .rc-end.on {
-            height: 9px;
-        }
-
-        .rc-reply-note {
-            text-align: center;
-            font-size: 10px;
-            line-height: 1.75;
-            color: #666;
-            padding: 14px 4px 4px;
-        }
-
-        .rc-reply-note b {
-            display: block;
-            font-size: 11px;
-            line-height: 1.5;
-            color: #111;
-            margin-bottom: 6px;
-        }
-
-        .rc-reply-note em {
-            font-style: normal;
-            color: #F05D27;
-            white-space: nowrap;
-        }
-
-        .rc-head {
-            text-align: center;
-            padding: 26px 0 6px;
-        }
-
-        .rc-head img,
-        .rc-head svg {
-            display: block;
-            margin: 0 auto 16px;
-            max-width: 160px;
-        }
-
-        .rc-title {
-            font-weight: 800;
-            font-size: 17px;
-            letter-spacing: .04em;
-            text-transform: uppercase;
-        }
-
-        .rc-meta {
-            text-align: center;
-            font-size: 10.5px;
-            line-height: 1.9;
-            letter-spacing: .03em;
-            text-transform: uppercase;
-            padding: 0 0 14px;
-        }
-
-        .rc-dash {
-            border: 0;
-            border-top: 1.5px dashed #bdbdba;
-            margin: 8px 0;
-            opacity: 1;
-            height: 0;
-            background: none;
-        }
-
-        .rc-section {
-            font-size: 9.5px;
-            font-weight: 800;
-            letter-spacing: .06em;
-            text-transform: uppercase;
-            padding: 10px 0 4px;
-        }
+        .rc-end.on { height: 9px; }
+        .rc-reply-note { text-align: center; font-size: 10px; line-height: 1.75; color: #666; padding: 14px 4px 4px; }
+        .rc-reply-note b { display: block; font-size: 11px; line-height: 1.5; color: #111; margin-bottom: 6px; }
+        .rc-reply-note em { font-style: normal; color: #F05D27; white-space: nowrap; }
+        .rc-head { text-align: center; padding: 26px 0 6px; }
+        .rc-head img, .rc-head svg { display: block; margin: 0 auto 16px; max-width: 160px;}
+        .rc-title { font-weight: 800; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; }
+        .rc-meta { text-align: center; font-size: 10.5px; line-height: 1.9; letter-spacing: .03em; text-transform: uppercase; padding: 0 0 14px; }
+        .rc-dash { border: 0; border-top: 1.5px dashed #bdbdba; margin: 8px 0; opacity: 1; height: 0; background: none; }
+        .rc-section { font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 10px 0 4px; }
 
         /* each field: label on top, value breaks to the next line (wraps, never overflows) */
-        .rc-row {
-            /* display: block; */
-            padding: 9px 0 8px;
-            border-bottom: 1px dotted #e3e3e0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .rc-paper .rc-row:not(:has(~ .rc-row)) {
-            border-bottom: none;
-        }
-
-        .rc-row .k {
-            display: block;
-            font-size: 8.5px;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            color: #000;
-            margin-bottom: 0px;
-            font-weight: 500;
-        }
-
-        .rc-row .v {
-            display: block;
-            font-size: 11.5px;
-            font-weight: 700;
-            line-height: 1.1;
-            color: #111;
-            text-transform: none;
-            overflow-wrap: anywhere;
-            word-break: break-word;
-        }
-
-        .rc-long {
-            padding: 8px 0 6px;
-        }
-
-        .rc-long .k {
-            font-size: 9.5px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: .04em;
-            margin-bottom: 6px;
-        }
-
-        .rc-long .v {
-            font-size: 10.5px;
-            line-height: 1.7;
-            color: #333;
-            word-break: break-word;
-            white-space: pre-wrap;
-        }
-
-        .rc-total {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            padding: 14px 0 8px;
-            font-weight: 800;
-            font-size: 14px;
-        }
-
-        .rc-total b {
-            font-size: 15px;
-        }
-
-        .rc-sum {
-            display: flex;
-            justify-content: space-between;
-            font-size: 10px;
-            padding: 3.5px 0;
-            text-transform: uppercase;
-            letter-spacing: .03em;
-        }
-
-        .rc-sum span:first-child {
-            color: #555;
-        }
-
-        .rc-sum span:last-child {
-            font-weight: 600;
-        }
-
-        .rc-note {
-            font-size: 8.5px;
-            line-height: 1.75;
-            color: #777;
-            padding: 12px 0;
-        }
-
-        .rc-foot {
-            text-align: center;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: .03em;
-            text-transform: uppercase;
-            padding: 10px 0 30px;
-        }
+        .rc-row { display: block; padding: 9px 0 8px; border-bottom: 1px dotted #e3e3e0; }
+        .rc-paper .rc-row:not(:has(~ .rc-row)) {border-bottom: none;}
+        .rc-row .k { display: block; font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: #8a8a86; margin-bottom: 4px; }
+        .rc-row .v { display: block; font-size: 11.5px; font-weight: 700; line-height: 1.45; color: #111; text-transform: none; overflow-wrap: anywhere; word-break: break-word; }
+        .rc-long { padding: 8px 0 6px; }
+        .rc-long .k { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; }
+        .rc-long .v { font-size: 10.5px; line-height: 1.7; color: #333; word-break: break-word; white-space: pre-wrap; }
+        .rc-total { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 8px; font-weight: 800; font-size: 14px; }
+        .rc-total b { font-size: 15px; }
+        .rc-sum { display: flex; justify-content: space-between; font-size: 10px; padding: 3.5px 0; text-transform: uppercase; letter-spacing: .03em; }
+        .rc-sum span:first-child { color: #555; }
+        .rc-sum span:last-child { font-weight: 600; }
+        .rc-note { font-size: 8.5px; line-height: 1.75; color: #777; padding: 12px 0; }
+        .rc-foot { text-align: center; font-size: 10px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; padding: 10px 0 30px; }
 
         /* dock */
-        .ty-dock {
-            padding-bottom: 30px;
-            /* position: absolute; */
-            z-index: 18;
-            left: 24px;
-            right: 24px;
-            bottom: 24px;
-            display: flex;
-            gap: 8px;
-            opacity: 0;
-            transform: translateY(24px);
-            pointer-events: none;
-            transition: opacity .5s, transform .6s cubic-bezier(.2, 1, .3, 1);
-        }
-
-        .ty-dock.show {
-            opacity: 1;
-            transform: none;
-            pointer-events: auto;
-        }
-
-        .ty-dock .button {
-            flex: 1;
-            border: 0;
-            cursor: pointer;
-            border-radius: 999px;
-            padding: 12px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            background: rgba(255, 255, 255, .94);
-            color: #111;
-            backdrop-filter: blur(8px);
-            font-size: 11px;
-            letter-spacing: .06em;
-            text-transform: uppercase;
-            box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(0, 0, 0, .04);
-            transition: transform .15s;
-        }
-
-        .ty-dock .button:last-child {
-            background: #F05D27;
-            color: #fff;
-            flex: 0.8;
-        }
-
-        .ty-dock .button:hover {
-            transform: translateY(-2px);
-        }
-
-        .ty-dock svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .ty-home {
-            position: absolute;
-            z-index: 25;
-            bottom: 7px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 120px;
-            height: 4px;
-            border-radius: 4px;
-            background: #111;
-            opacity: .85;
-            display: none;
-        }
-
+        .ty-dock { position: absolute; z-index: 18; left: 24px; right: 24px; bottom: 24px; display: flex; gap: 8px; opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .5s, transform .6s cubic-bezier(.2, 1, .3, 1); }
+        .ty-dock.show { opacity: 1; transform: none; pointer-events: auto; }
+        .ty-dock .button { flex: 1; border: 0; cursor: pointer; border-radius: 999px; padding: 12px 16px; display: flex; align-items: center; justify-content: center; gap: 3px; background: rgba(255, 255, 255, .94); color: #111; backdrop-filter: blur(8px); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(0, 0, 0, .04); transition: transform .15s; }
+        .ty-dock .button:last-child { background: #F05D27; color: #fff;  flex: 0.8;}
+        .ty-dock .button:hover { transform: translateY(-2px); }
+        .ty-dock svg { width: 20px; height: 20px; }
+        .ty-home { position: absolute; z-index: 25; bottom: 7px; left: 50%; transform: translateX(-50%); width: 120px; height: 4px; border-radius: 4px; background: #111; opacity: .85; }
         @media (prefers-reduced-motion:reduce) {
-            .ty-stage * {
-                animation-duration: .01ms !important;
-                transition-duration: .01ms !important;
-            }
+            .ty-stage * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
         }
-
         @media (max-width:991px) {
-            .thank-you-sec .thank-you-wp {
-                grid-template-columns: 1fr;
-                padding: 50px 16px 50px;
-                gap: 0;
-            }
-
-            .thank-you-sec .thank-you-wp .social-media-ty {
-                padding: 50px 0 0;
-            }
-
-            .thank-you-contant {
-                margin-bottom: 30px;
-            }
-
-            .ty-island {
-                width: 88px;
-                height: 22px;
-            }
-
-            .ty-statusbar .icons {
-                transform: scale(0.9);
-            }
-
-            .ty-statusbar span {
-                font-size: 11px;
-            }
-
-            .ty-phone {
-                width: 320px;
-                height: 610px;
-                border-radius: 55px;
-                padding: 8px;
-            }
-
-            .thank-you-text h2.orange_text {
-                margin-top: 0;
-            }
+            .thank-you-sec .thank-you-wp { grid-template-columns: 1fr; padding: 50px 16px 50px; gap: 0; }
+            .thank-you-sec .thank-you-wp .social-media-ty { padding: 50px 0 0; }
+            .thank-you-contant { margin-bottom: 30px; }
+            .ty-island{width: 88px; height: 22px;}
+            .ty-statusbar .icons{transform: scale(0.9);}
+            .ty-statusbar span{font-size: 11px;}
+            .ty-phone{ width: 320px; height: 610px; border-radius: 55px; padding: 8px;}
+            .thank-you-text h2.orange_text{margin-top: 0;}
         }
+
     </style>
 </head>
 
@@ -684,45 +212,24 @@
 
                                             <!-- Header -->
                                             <div class="rc-head">
-                                                <svg width="200" height="40" viewBox="0 0 200 40" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
+                                               <svg width="200" height="40" viewBox="0 0 200 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <g clip-path="url(#clip0_5492_502)">
-                                                        <path
-                                                            d="M47.8059 18.0229V19.7058L52.7571 19.8034C58.4888 19.9253 59.0498 20.0716 59.5376 21.7058C59.7083 22.2424 59.7815 22.7302 59.7327 22.779C59.684 22.8277 57.6596 22.9497 55.2449 23.0473C48.1474 23.3399 46.7571 24.218 46.8059 28.3887C46.8303 30.5595 47.4888 31.8277 49.0254 32.6814C50.123 33.2912 50.1474 33.2912 57.2693 33.3643L64.4401 33.4375L64.3181 27.1448C64.2693 23.2912 64.123 20.5107 63.9279 19.9497C63.7815 19.4619 63.1962 18.6326 62.6596 18.0716C61.0986 16.5107 60.1718 16.3399 53.4888 16.3399H47.8059V18.0229ZM59.7571 28.1936V30.0229L55.9522 29.9497C52.5376 29.8765 52.123 29.8277 51.8059 29.4131C51.0742 28.4131 51.6352 26.7302 52.7571 26.5107C53.0498 26.4619 54.7571 26.3887 56.5376 26.3643L59.7571 26.3399V28.1936Z"
-                                                            fill="#F05D27" />
-                                                        <path
-                                                            d="M68.0508 27.9224V39.5078H70.2459H72.441V36.459V33.4103H74.4654C79.0264 33.3859 80.4166 33.0932 82.0752 31.8981C84.2459 30.3371 85.2459 27.8249 85.0752 24.2639C84.9532 21.581 84.2459 19.8493 82.5874 18.3371C80.6849 16.581 79.563 16.3371 73.4166 16.3371H68.0508V27.9224ZM78.7093 20.5566C79.9776 21.2395 80.3679 22.2151 80.3679 24.7517C80.3679 28.5566 79.3191 29.5078 74.9532 29.7029L72.441 29.8249V24.8737V19.9468L75.1971 20.0444C77.1727 20.1176 78.1483 20.2639 78.7093 20.5566Z"
-                                                            fill="#F05D27" />
-                                                        <path
-                                                            d="M88.5371 27.9224V39.5078H90.8542H93.1713V36.459V33.4103L95.6835 33.3859C99.1225 33.3859 100.171 33.2395 101.635 32.5322C103.098 31.8249 104.366 30.4346 105.122 28.6542C105.537 27.7273 105.659 26.9224 105.659 25.2395C105.683 22.5322 105.537 21.7761 104.683 20.1907C103.854 18.6542 102.415 17.4346 100.635 16.8249C99.4395 16.3859 98.6103 16.3371 93.903 16.3371H88.5371V27.9224ZM99.4152 20.5566C99.8298 20.7761 100.318 21.3127 100.513 21.7517C100.952 22.8005 100.976 26.6785 100.513 27.7273C100.001 28.9468 98.4883 29.5566 95.5859 29.7029L93.1713 29.8249V24.8737V19.9224L95.9274 20.0444C97.8054 20.1176 98.903 20.2883 99.4152 20.5566Z"
-                                                            fill="#F05D27" />
-                                                        <path
-                                                            d="M114.026 16.3657C111.928 16.7071 110.806 17.2681 109.587 18.634C108.197 20.1462 107.587 21.6827 107.392 24.0486C107.075 28.0974 109.123 31.9998 112.148 33.073C112.684 33.2681 114.172 33.3901 115.733 33.4144C117.221 33.4144 118.806 33.4876 119.294 33.5608C120.123 33.7071 120.172 33.7559 120.026 34.3413C119.928 34.6827 119.562 35.1949 119.197 35.4632C118.587 35.9022 118.075 35.9754 113.904 36.0486L109.27 36.1462V37.9754V39.8047L114.953 39.7071C119.636 39.634 120.782 39.5364 121.587 39.1705C122.806 38.634 123.562 37.951 124.221 36.7071C124.733 35.7559 124.758 35.4388 124.831 25.9022L124.904 16.0974L120.075 16.1218C117.416 16.1462 114.709 16.2437 114.026 16.3657ZM120.245 24.9022V29.8047L117.587 29.7071C114.489 29.6096 113.904 29.3413 113.001 27.5608C112.587 26.7559 112.44 26.073 112.44 24.7803C112.44 21.1462 113.733 20.1218 118.489 20.0242L120.245 19.9998V24.9022Z"
-                                                            fill="black" />
-                                                        <path
-                                                            d="M128.538 18.7067C128.49 27.7799 128.563 29.3653 129.002 30.3653C129.246 30.9019 129.782 31.658 130.221 32.0238C131.636 33.1946 132.953 33.4141 138.953 33.4141H144.392V24.7555V16.097H141.953H139.514V22.8043V29.5116H137.197C134.563 29.5116 133.782 29.2433 133.417 28.2189C133.27 27.7799 133.173 25.1458 133.173 21.8043V16.097H130.856H128.538V18.7067Z"
-                                                            fill="black" />
-                                                        <path
-                                                            d="M148.49 16.2433C148.368 16.3409 148.295 20.2433 148.295 24.9263V33.4141H150.734H153.173L153.222 26.536L153.295 19.658L154.514 19.7311C155.197 19.7555 155.88 19.9263 156.027 20.097C156.197 20.2433 156.417 21.0726 156.49 21.9019L156.661 23.4141H158.978H161.295L161.124 21.0726C160.807 16.4628 160.539 16.2677 153.539 16.1458C150.856 16.097 148.588 16.1458 148.49 16.2433Z"
-                                                            fill="black" />
-                                                        <path
-                                                            d="M163.66 22.3878C163.66 25.8268 163.758 29.0219 163.904 29.4853C164.27 30.8268 165.148 31.9 166.465 32.6073L167.685 33.2902L173.733 33.3634L179.758 33.4609V24.778V16.0951H177.319H174.88V22.8024V29.5097H172.465C171.124 29.5097 169.855 29.4365 169.636 29.3634C168.685 28.9731 168.538 28.0707 168.538 21.9487V16.0951H166.099H163.66V22.3878Z"
-                                                            fill="black" />
-                                                        <path
-                                                            d="M187.806 16.2668C184.465 16.8277 183.196 18.3155 183.172 21.6814C183.172 23.8277 183.782 25.3643 184.806 25.8277C185.684 26.2424 188.879 26.5838 191.708 26.5838C194.66 26.5838 195.245 26.8521 195.245 28.1692C195.245 29.657 194.904 29.7546 188.733 29.7546H183.416V31.5838V33.4375L190.343 33.3643C198.269 33.2912 198.074 33.3399 199.318 31.0716C199.879 30.0716 200.001 29.5838 200.001 27.9741C200.001 25.8521 199.708 25.0473 198.538 24.0716C197.489 23.1692 196.489 22.9497 192.44 22.779C190.489 22.6814 188.708 22.5107 188.489 22.3887C187.855 22.0716 187.928 20.8521 188.587 20.3887C189.05 20.0716 190.001 19.9985 194.196 19.9985H199.269V18.0473V16.096L193.855 16.1204C190.855 16.1448 188.147 16.218 187.806 16.2668Z"
-                                                            fill="black" />
-                                                        <circle cx="20.4882" cy="6.17569" r="6.09756" fill="#F05D27" />
-                                                        <path
-                                                            d="M4.14634 29.2893H12.6829V32.582H5.36585C5.07317 32.6796 4.5122 33.6796 4.26829 34.1674C3.58537 35.6308 4.22764 36.4032 4.63415 36.6064H13.9024C15.6585 36.6064 16.0163 34.7365 15.9756 33.8016C15.8943 30.1024 15.7317 22.3138 15.7317 20.7528C15.7317 19.1918 14.5122 19.6146 13.9024 20.0211L9.14634 23.0698C7.58537 23.9479 6.78862 25.8747 6.58537 26.7284L2.43902 27.9479C2.73171 22.9723 6.62602 19.8585 8.53659 18.9235L16.3415 14.0454C18.5854 13.3625 19.3902 15.2243 19.5122 16.2406V37.8259C19.5122 39.582 18.0488 40.021 17.3171 40.021H2.56098C0.609756 40.021 0.0406504 38.5576 0 37.8259C0.97561 30.704 3.17073 29.1674 4.14634 29.2893Z"
-                                                            fill="#F05D27" />
-                                                        <path
-                                                            d="M36.8302 29.2893H28.2936V32.582H35.6107C35.9034 32.6796 36.4644 33.6796 36.7083 34.1674C37.3912 35.6308 36.7489 36.4032 36.3424 36.6064H27.0741C25.318 36.6064 24.9603 34.7365 25.001 33.8016C25.0823 30.1024 25.2449 22.3138 25.2449 20.7528C25.2449 19.1918 26.4644 19.6146 27.0741 20.0211L31.8302 23.0698C33.3912 23.9479 34.1879 25.8747 34.3912 26.7284L38.5375 27.9479C38.2449 22.9723 34.3505 19.8585 32.44 18.9235L24.6351 14.0454C22.3912 13.3625 21.5863 15.2243 21.4644 16.2406V37.8259C21.4644 39.582 22.9278 40.021 23.6595 40.021H38.4156C40.3668 40.021 40.9359 38.5576 40.9766 37.8259C40.001 30.704 37.8058 29.1674 36.8302 29.2893Z"
-                                                            fill="black" />
+                                                    <path d="M47.8059 18.0229V19.7058L52.7571 19.8034C58.4888 19.9253 59.0498 20.0716 59.5376 21.7058C59.7083 22.2424 59.7815 22.7302 59.7327 22.779C59.684 22.8277 57.6596 22.9497 55.2449 23.0473C48.1474 23.3399 46.7571 24.218 46.8059 28.3887C46.8303 30.5595 47.4888 31.8277 49.0254 32.6814C50.123 33.2912 50.1474 33.2912 57.2693 33.3643L64.4401 33.4375L64.3181 27.1448C64.2693 23.2912 64.123 20.5107 63.9279 19.9497C63.7815 19.4619 63.1962 18.6326 62.6596 18.0716C61.0986 16.5107 60.1718 16.3399 53.4888 16.3399H47.8059V18.0229ZM59.7571 28.1936V30.0229L55.9522 29.9497C52.5376 29.8765 52.123 29.8277 51.8059 29.4131C51.0742 28.4131 51.6352 26.7302 52.7571 26.5107C53.0498 26.4619 54.7571 26.3887 56.5376 26.3643L59.7571 26.3399V28.1936Z" fill="#F05D27"/>
+                                                    <path d="M68.0508 27.9224V39.5078H70.2459H72.441V36.459V33.4103H74.4654C79.0264 33.3859 80.4166 33.0932 82.0752 31.8981C84.2459 30.3371 85.2459 27.8249 85.0752 24.2639C84.9532 21.581 84.2459 19.8493 82.5874 18.3371C80.6849 16.581 79.563 16.3371 73.4166 16.3371H68.0508V27.9224ZM78.7093 20.5566C79.9776 21.2395 80.3679 22.2151 80.3679 24.7517C80.3679 28.5566 79.3191 29.5078 74.9532 29.7029L72.441 29.8249V24.8737V19.9468L75.1971 20.0444C77.1727 20.1176 78.1483 20.2639 78.7093 20.5566Z" fill="#F05D27"/>
+                                                    <path d="M88.5371 27.9224V39.5078H90.8542H93.1713V36.459V33.4103L95.6835 33.3859C99.1225 33.3859 100.171 33.2395 101.635 32.5322C103.098 31.8249 104.366 30.4346 105.122 28.6542C105.537 27.7273 105.659 26.9224 105.659 25.2395C105.683 22.5322 105.537 21.7761 104.683 20.1907C103.854 18.6542 102.415 17.4346 100.635 16.8249C99.4395 16.3859 98.6103 16.3371 93.903 16.3371H88.5371V27.9224ZM99.4152 20.5566C99.8298 20.7761 100.318 21.3127 100.513 21.7517C100.952 22.8005 100.976 26.6785 100.513 27.7273C100.001 28.9468 98.4883 29.5566 95.5859 29.7029L93.1713 29.8249V24.8737V19.9224L95.9274 20.0444C97.8054 20.1176 98.903 20.2883 99.4152 20.5566Z" fill="#F05D27"/>
+                                                    <path d="M114.026 16.3657C111.928 16.7071 110.806 17.2681 109.587 18.634C108.197 20.1462 107.587 21.6827 107.392 24.0486C107.075 28.0974 109.123 31.9998 112.148 33.073C112.684 33.2681 114.172 33.3901 115.733 33.4144C117.221 33.4144 118.806 33.4876 119.294 33.5608C120.123 33.7071 120.172 33.7559 120.026 34.3413C119.928 34.6827 119.562 35.1949 119.197 35.4632C118.587 35.9022 118.075 35.9754 113.904 36.0486L109.27 36.1462V37.9754V39.8047L114.953 39.7071C119.636 39.634 120.782 39.5364 121.587 39.1705C122.806 38.634 123.562 37.951 124.221 36.7071C124.733 35.7559 124.758 35.4388 124.831 25.9022L124.904 16.0974L120.075 16.1218C117.416 16.1462 114.709 16.2437 114.026 16.3657ZM120.245 24.9022V29.8047L117.587 29.7071C114.489 29.6096 113.904 29.3413 113.001 27.5608C112.587 26.7559 112.44 26.073 112.44 24.7803C112.44 21.1462 113.733 20.1218 118.489 20.0242L120.245 19.9998V24.9022Z" fill="black"/>
+                                                    <path d="M128.538 18.7067C128.49 27.7799 128.563 29.3653 129.002 30.3653C129.246 30.9019 129.782 31.658 130.221 32.0238C131.636 33.1946 132.953 33.4141 138.953 33.4141H144.392V24.7555V16.097H141.953H139.514V22.8043V29.5116H137.197C134.563 29.5116 133.782 29.2433 133.417 28.2189C133.27 27.7799 133.173 25.1458 133.173 21.8043V16.097H130.856H128.538V18.7067Z" fill="black"/>
+                                                    <path d="M148.49 16.2433C148.368 16.3409 148.295 20.2433 148.295 24.9263V33.4141H150.734H153.173L153.222 26.536L153.295 19.658L154.514 19.7311C155.197 19.7555 155.88 19.9263 156.027 20.097C156.197 20.2433 156.417 21.0726 156.49 21.9019L156.661 23.4141H158.978H161.295L161.124 21.0726C160.807 16.4628 160.539 16.2677 153.539 16.1458C150.856 16.097 148.588 16.1458 148.49 16.2433Z" fill="black"/>
+                                                    <path d="M163.66 22.3878C163.66 25.8268 163.758 29.0219 163.904 29.4853C164.27 30.8268 165.148 31.9 166.465 32.6073L167.685 33.2902L173.733 33.3634L179.758 33.4609V24.778V16.0951H177.319H174.88V22.8024V29.5097H172.465C171.124 29.5097 169.855 29.4365 169.636 29.3634C168.685 28.9731 168.538 28.0707 168.538 21.9487V16.0951H166.099H163.66V22.3878Z" fill="black"/>
+                                                    <path d="M187.806 16.2668C184.465 16.8277 183.196 18.3155 183.172 21.6814C183.172 23.8277 183.782 25.3643 184.806 25.8277C185.684 26.2424 188.879 26.5838 191.708 26.5838C194.66 26.5838 195.245 26.8521 195.245 28.1692C195.245 29.657 194.904 29.7546 188.733 29.7546H183.416V31.5838V33.4375L190.343 33.3643C198.269 33.2912 198.074 33.3399 199.318 31.0716C199.879 30.0716 200.001 29.5838 200.001 27.9741C200.001 25.8521 199.708 25.0473 198.538 24.0716C197.489 23.1692 196.489 22.9497 192.44 22.779C190.489 22.6814 188.708 22.5107 188.489 22.3887C187.855 22.0716 187.928 20.8521 188.587 20.3887C189.05 20.0716 190.001 19.9985 194.196 19.9985H199.269V18.0473V16.096L193.855 16.1204C190.855 16.1448 188.147 16.218 187.806 16.2668Z" fill="black"/>
+                                                    <circle cx="20.4882" cy="6.17569" r="6.09756" fill="#F05D27"/>
+                                                    <path d="M4.14634 29.2893H12.6829V32.582H5.36585C5.07317 32.6796 4.5122 33.6796 4.26829 34.1674C3.58537 35.6308 4.22764 36.4032 4.63415 36.6064H13.9024C15.6585 36.6064 16.0163 34.7365 15.9756 33.8016C15.8943 30.1024 15.7317 22.3138 15.7317 20.7528C15.7317 19.1918 14.5122 19.6146 13.9024 20.0211L9.14634 23.0698C7.58537 23.9479 6.78862 25.8747 6.58537 26.7284L2.43902 27.9479C2.73171 22.9723 6.62602 19.8585 8.53659 18.9235L16.3415 14.0454C18.5854 13.3625 19.3902 15.2243 19.5122 16.2406V37.8259C19.5122 39.582 18.0488 40.021 17.3171 40.021H2.56098C0.609756 40.021 0.0406504 38.5576 0 37.8259C0.97561 30.704 3.17073 29.1674 4.14634 29.2893Z" fill="#F05D27"/>
+                                                    <path d="M36.8302 29.2893H28.2936V32.582H35.6107C35.9034 32.6796 36.4644 33.6796 36.7083 34.1674C37.3912 35.6308 36.7489 36.4032 36.3424 36.6064H27.0741C25.318 36.6064 24.9603 34.7365 25.001 33.8016C25.0823 30.1024 25.2449 22.3138 25.2449 20.7528C25.2449 19.1918 26.4644 19.6146 27.0741 20.0211L31.8302 23.0698C33.3912 23.9479 34.1879 25.8747 34.3912 26.7284L38.5375 27.9479C38.2449 22.9723 34.3505 19.8585 32.44 18.9235L24.6351 14.0454C22.3912 13.3625 21.5863 15.2243 21.4644 16.2406V37.8259C21.4644 39.582 22.9278 40.021 23.6595 40.021H38.4156C40.3668 40.021 40.9359 38.5576 40.9766 37.8259C40.001 30.704 37.8058 29.1674 36.8302 29.2893Z" fill="black"/>
                                                     </g>
                                                     <defs>
-                                                        <clipPath id="clip0_5492_502">
-                                                            <rect width="200" height="40" fill="white" />
-                                                        </clipPath>
+                                                    <clipPath id="clip0_5492_502">
+                                                    <rect width="200" height="40" fill="white"/>
+                                                    </clipPath>
                                                     </defs>
                                                 </svg>
                                                 <div class="rc-title">Enquiry Details</div>
@@ -756,22 +263,21 @@
                                             </div>
                                             <div class="rc-foot">Thanks for getting in touch.</div>
 
-                                            <div class="ty-dock" id="tyDock">
-                                                <button class="button" id="tySave" data-format="pdf">
-                                                    <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg> -->
-                                                    Download
-                                                </button>
-                                                <a href="tel:1300 699 571" class="button">
-                                                    <!-- <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 513.64 513.64"><g><path d="m499.66 376.96-71.68-71.68c-25.6-25.6-69.12-15.359-79.36 17.92-7.68 23.041-33.28 35.841-56.32 30.72-51.2-12.8-120.32-79.36-133.12-133.12-7.68-23.041 7.68-48.641 30.72-56.32 33.28-10.24 43.52-53.76 17.92-79.36l-71.68-71.68c-20.48-17.92-51.2-17.92-69.12 0L18.38 62.08c-48.64 51.2 5.12 186.88 125.44 307.2s256 176.641 307.2 125.44l48.64-48.64c17.921-20.48 17.921-51.2 0-69.12" fill="#000000" opacity="1" data-original="#000000" class=""></path></g></svg> -->
-                                                    Call us
-                                                </a>
-                                            </div>
                                         </div>
                                         <div class="rc-end" id="rcEnd"></div>
                                     </div>
                                 </div>
 
-
+                                <div class="ty-dock" id="tyDock">
+                                    <button class="button" id="tySave" data-format="pdf">
+                                        <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"></path></svg> -->
+                                        Download
+                                    </button>
+                                    <a href="tel:1300 699 571" class="button">
+                                        <!-- <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 513.64 513.64"><g><path d="m499.66 376.96-71.68-71.68c-25.6-25.6-69.12-15.359-79.36 17.92-7.68 23.041-33.28 35.841-56.32 30.72-51.2-12.8-120.32-79.36-133.12-133.12-7.68-23.041 7.68-48.641 30.72-56.32 33.28-10.24 43.52-53.76 17.92-79.36l-71.68-71.68c-20.48-17.92-51.2-17.92-69.12 0L18.38 62.08c-48.64 51.2 5.12 186.88 125.44 307.2s256 176.641 307.2 125.44l48.64-48.64c17.921-20.48 17.921-51.2 0-69.12" fill="#000000" opacity="1" data-original="#000000" class=""></path></g></svg> -->
+                                        Call us
+                                    </a>
+                                </div>
                                 <div class="ty-home"></div>
                             </div>
                         </div>
@@ -781,7 +287,8 @@
                         <p>Connect with us</p>
                         <ul class="social-link">
                             <li>
-                                <a href="https://www.linkedin.com/company/appgurus" target="_blank" class="social-icon">
+                                <a href="https://www.linkedin.com/company/appgurus" target="_blank"
+                                    class="social-icon">
                                     <img class="icon-1"
                                         src="https://appgurus.app.devlaunchpad.com.au/wp-content/themes/appgurus/images/linkedin-icon.png"
                                         alt="#">
@@ -1065,7 +572,7 @@
                         var xml = new XMLSerializer().serializeToString(logo);
                         if (!/xmlns=/.test(xml)) xml = xml.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
                         xml = xml.replace(/<svg([^>]*?)\swidth="[^"]*"/, '<svg$1').replace(/<svg([^>]*?)\sheight="[^"]*"/, '<svg$1')
-                            .replace('<svg', '<svg width="' + lw * 4 + '" height="' + lh * 4 + '"');
+                                .replace('<svg', '<svg width="' + lw * 4 + '" height="' + lh * 4 + '"');
                         var im = new Image();
                         await new Promise(function (res, rej) {
                             im.onload = res; im.onerror = rej;
