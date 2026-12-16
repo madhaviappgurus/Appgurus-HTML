@@ -454,6 +454,7 @@
             font-weight: 700;
             line-height: 1.1;
             color: #111;
+            text-align: end;
             text-transform: none;
             overflow-wrap: anywhere;
             word-break: break-word;
@@ -632,7 +633,7 @@
 
             .ty-phone {
                 width: 320px;
-                height: 610px;
+                height: 670px;
                 border-radius: 55px;
                 padding: 8px;
             }
@@ -640,6 +641,11 @@
             .thank-you-text h2.orange_text {
                 margin-top: 0;
             }
+        }
+        @media (max-height: 700px){
+           .ty-phone {
+                height: 650px;
+            }         
         }
     </style>
 </head>
@@ -1243,7 +1249,7 @@
                     slot.classList.remove('slot-in', 'slot-done');
                     slot.classList.add('closed');
                 }, reduce ? 0 : 350);
-                
+
                 setTimeout(function () {                  
                     if (brand) brand.classList.add('show');
                 }, reduce ? 0 : 750);
