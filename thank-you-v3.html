@@ -281,6 +281,34 @@
             opacity: 0;
         }
 
+        /* brand logo: hidden by default, fades in on the empty screen after Download is clicked */
+        .ty-brand {
+            position: absolute;
+            z-index: 4;
+            inset: 0;
+            padding-bottom: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(18px) scale(.9);
+            transition: opacity .8s ease, transform .9s cubic-bezier(.2, 1, .3, 1);
+        }
+
+        .ty-brand svg {
+            display: block;
+            width: 170px;
+            max-width: 60%;
+            height: auto;
+            filter: drop-shadow(0 8px 14px rgba(80, 40, 10, .12));
+        }
+
+        .ty-brand.show {
+            opacity: 1;
+            transform: none;
+        }
+
         .ty-scroller {
             position: absolute;
             z-index: 5;
@@ -698,6 +726,9 @@
 
                                 <div class="ty-slot"></div>
 
+                                <!-- Logo shown after download clicking -->
+                                <div class="ty-brand" id="tyBrand" aria-hidden="true"></div>
+
                                 <!-- scroller : receipt paper scrolls inside this -->
                                 <div class="ty-scroller" id="tyScroller">
                                     <div class="rc-wrap torn" id="rcWrap">
@@ -752,7 +783,6 @@
                                             <hr class="rc-dash">
 
                                             <!-- Submitted details -->
-                                            <!-- <div class="rc-section">Your details</div> -->
                                             <div class="rc-row"><span class="k">Budget in AUD</span><span
                                                     class="v">Below 5K</span></div>
                                             <div class="rc-row"><span class="k">First Name</span><span class="v">First
@@ -858,6 +888,19 @@
             };
             var runId = 0;
 
+            /* ---------- Brand logo (shown after Download) ---------- */
+            var brand = $('tyBrand');
+            (function () {
+                var src = paper.querySelector('.rc-head svg');
+                if (!brand || !src) return;
+                var logo = src.cloneNode(true);
+                logo.removeAttribute('width');
+                logo.removeAttribute('height');
+                Array.prototype.forEach.call(logo.querySelectorAll('[clip-path]'), function (n) { n.removeAttribute('clip-path'); });
+                Array.prototype.forEach.call(logo.querySelectorAll('defs'), function (n) { n.remove(); });
+                brand.appendChild(logo);
+            })();
+
             /* ---------- Fit Phone to Screen ---------- */
             function fit() {
                 var k = window.innerWidth <= 991
@@ -925,6 +968,7 @@
                 end.classList.add('on');
 
                 if (slot) slot.classList.remove('slot-in', 'slot-done', 'closed');   /* slot back to scale(.3) */
+                if (brand) brand.classList.remove('show');
 
                 scroller.scrollTop = 0;
                 wrap.style.clipPath = 'inset(0 -20px 100% -20px)';
@@ -1199,6 +1243,10 @@
                     slot.classList.remove('slot-in', 'slot-done');
                     slot.classList.add('closed');
                 }, reduce ? 0 : 350);
+                
+                setTimeout(function () {                  
+                    if (brand) brand.classList.add('show');
+                }, reduce ? 0 : 750);
             }
 
             /* ---------- Download Button ---------- */
