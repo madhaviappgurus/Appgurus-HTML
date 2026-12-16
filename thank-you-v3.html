@@ -59,6 +59,10 @@
         /* start */
         .ty-slot::after { opacity: 0; }
         .ty-slot.slot-in::after { opacity: 1; }
+
+        .ty-slot::before { opacity: 0; }
+        .ty-slot.slot-done::before { opacity: 1; }
+
         .ty-slot { transform: scale(.3); transform-origin: 50% 10%; z-index: 99; transition: all .7s cubic-bezier(.34, 1.45, .64, 1); }
         .ty-slot.slot-in { transform: scale(1); }
 
