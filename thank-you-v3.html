@@ -33,7 +33,6 @@
             background: #FFF8F0;
         }
 
-        /* .thank-you-sec .thank-you-wp{min-height:calc(100vh - 300px);padding:180px 0px;position:relative;}*/
         .thank-you-sec .thank-you-wp {
             min-height: 100vh;
             padding: 50px;
@@ -47,10 +46,6 @@
         }
 
         .thank-you-sec .thank-you-wp .social-media-ty {
-            /* position: absolute;
-                left: 0px;
-                right: 0px;
-                bottom: 0px; */
             padding: 50px 0 50px;
         }
 
@@ -181,12 +176,12 @@
             width: 100px;
             height: 28px;
             border-radius: 20px;
-            background: #050507;
+            /* background: #050507; */
         }
 
         .ty-statusbar {
             position: absolute;
-            z-index: 20;
+            /* z-index: 20; */
             inset: 0 0 auto 0;
             height: 48px;
             display: flex;
@@ -195,7 +190,7 @@
             padding: 6px 30px 0 34px;
             font: 600 14px "Graphik", system-ui, -apple-system, sans-serif;
             color: #111;
-            background: linear-gradient(#f1ebe4 70%, rgba(241, 235, 228, 0));
+            /* background: linear-gradient(#f1ebe4 70%, rgba(241, 235, 228, 0)); */
         }
 
         .ty-statusbar .icons {
@@ -206,12 +201,12 @@
 
         .ty-slot {
             position: absolute;
-            top: 56px;
-            left: 8px;
-            right: 8px;
+            top: 10px;
+            left: 10px;
+            right: 10px;
             height: 70px;
-            border-radius: 30px;
-            background: linear-gradient(#2a2a2e, #0c0c0e);
+            border-radius: 33px;
+            background: #000;
             box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .12);
         }
 
@@ -223,8 +218,8 @@
             border-radius: 8px;
             top: 37px;
             height: 14px;
-            right: 10px;
-            left: 10px;
+            right: 8px;
+            left: 8px;
             border: 4px solid #5c5b5b;
         }
 
@@ -232,24 +227,70 @@
             background: linear-gradient(rgb(0 0 0 / .6), rgba(0, 0, 0, 0));
             content: "";
             position: absolute;
-            right: 16px;
-            left: 16px;
+            right: 13px;
+            left: 13px;
             z-index: 11;
-            top: 43px;
+            top: 44px;
             height: 12px;
-            /* opacity: 0; */
+        }
+
+        /* start */
+        .ty-slot::after {
+            opacity: 0;
+        }
+
+        .ty-slot.slot-in::after {
+            opacity: 1;
+        }
+
+        .ty-slot {
+            transform: scale(.3);
+            transform-origin: 50% 10%;
+            z-index: 99;
+            transition: all .7s cubic-bezier(.34, 1.45, .64, 1);
+        }
+
+        .ty-slot.slot-in {
+            transform: scale(1);
+        }
+
+        /* after the grow animation: back to normal (no transform), so the slot looks exactly like before */
+        .ty-slot.slot-in.slot-done {
+            transform: none;
+            transition: none;
+            transform-origin: 50% 0;
+            z-index: auto;
+        }
+
+        /* end */
+        /* closed: after Download, the slot shrinks back and fades out smoothly */
+        .ty-slot::after {
+            transition: opacity .25s ease;
+        }
+
+        .ty-slot.closed {
+            transform: scale(.3);
+            transform-origin: 50% 10%;
+            z-index: 99;
+            transition: transform .7s cubic-bezier(.65, 0, .35, 1), opacity .45s ease .25s, box-shadow .3s ease;
+            box-shadow: none;
+        }
+
+        .ty-slot.closed::after,
+        .ty-slot.closed::before {
+            opacity: 0;
         }
 
         .ty-scroller {
             position: absolute;
             z-index: 5;
-            top: 100px;
+            top: 54px;
             left: 0;
             right: 0;
             bottom: 0;
             overflow-y: auto;
             overflow-x: hidden;
-            padding: 0 24px 110px;
+            padding: 0 24px 100px;
             scrollbar-width: none;
         }
 
@@ -258,12 +299,12 @@
         }
 
         .rc-wrap {
-            transition: transform .9s cubic-bezier(.6, -.2, .7, 1), opacity .9s;
+            transition: transform .9s cubic-bezier(.6, -.2, .7, 1), opacity .6s;
         }
 
         .rc-wrap.torn {
-            transform: translateY(130%) rotate(2.5deg);
-            opacity: 0;
+            transform: translateY(130%) rotate(10deg);
+            /* opacity: 0; */
         }
 
         .rc-paper {
@@ -453,7 +494,7 @@
             font-weight: 800;
             letter-spacing: .03em;
             text-transform: uppercase;
-            padding: 6px 0 20px;
+            padding: 6px 0 40px;
         }
 
         /* dock */
@@ -469,8 +510,7 @@
             transform: translateY(50px);
             will-change: transform;
             pointer-events: none;
-            /* transition: opacity .5s, transform .6s cubic-bezier(.2, 1, .3, 1); */
-            transition: all 0.4s ease;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .ty-dock.show {
@@ -660,7 +700,7 @@
 
                                 <!-- scroller : receipt paper scrolls inside this -->
                                 <div class="ty-scroller" id="tyScroller">
-                                    <div class="rc-wrap" id="rcWrap">
+                                    <div class="rc-wrap torn" id="rcWrap">
                                         <div class="rc-paper" id="rcPaper">
 
                                             <!-- Header -->
@@ -878,24 +918,36 @@
 
             async function print() {
                 var id = ++runId;
+                var slot = phone.querySelector('.ty-slot');
+
                 wrap.classList.remove('torn');
                 dock.classList.remove('show');
                 end.classList.add('on');
+
+                if (slot) slot.classList.remove('slot-in', 'slot-done', 'closed');   /* slot back to scale(.3) */
 
                 scroller.scrollTop = 0;
                 wrap.style.clipPath = 'inset(0 -20px 100% -20px)';
 
                 await sleep(500);
-                await feed(id);
+                if (id !== runId) return;
 
+                if (slot) slot.classList.add('slot-in');
+
+                setTimeout(function () {
+                    if (slot && id === runId) slot.classList.add('slot-done');
+                }, reduce ? 0 : 750);
+
+                await sleep(450);
+                if (id !== runId) return;
+
+                await feed(id);
                 if (id !== runId) return;
 
                 await sleep(400);
-
                 if (id !== runId) return;
 
                 dock.classList.add('show');
-
                 scroller.scrollTo({
                     top: 0,
                     behavior: reduce ? 'auto' : 'smooth'
@@ -913,11 +965,9 @@
             /* ---------- Dynamic PDF Filename ---------- */
 
             var memoryPdfCount = 0;
-
             function getPdfFileName() {
 
                 var today = new Date();
-
                 var day = String(today.getDate()).padStart(2, '0');
                 var month = String(today.getMonth() + 1).padStart(2, '0');
                 var year = today.getFullYear();
@@ -1138,6 +1188,19 @@
                 }
             }
 
+            /* ---------- Close animation (after Download click) ---------- */
+            function closeStage() {
+                var slot = phone.querySelector('.ty-slot');
+                runId++;
+                wrap.classList.add('torn');
+
+                setTimeout(function () {
+                    if (!slot) return;
+                    slot.classList.remove('slot-in', 'slot-done');
+                    slot.classList.add('closed');
+                }, reduce ? 0 : 350);
+            }
+
             /* ---------- Download Button ---------- */
 
             if (saveBtn) {
@@ -1154,8 +1217,9 @@
                     saveBtn.textContent = 'Downloading...';
 
                     try {
-
-                        await saveReceipt();
+                        var job = saveReceipt();           /* starts first: it measures the live receipt before it moves */
+                        closeStage();
+                        await job;
 
                     } catch (err) {
 
