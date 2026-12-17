@@ -564,6 +564,35 @@
                 }));
             }
 
+
+            /* ---------- Download a file (works on iPad / iPhone Safari too) ---------- */
+            var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);   /* iPadOS looks like a Mac */
+
+            function downloadBlob(blob, name) {
+
+                /* octet-stream makes iOS Safari download the file instead of previewing it */
+                if (isIOS) {
+                    blob = new Blob([blob], { type: 'application/octet-stream' });
+                }
+
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+
+                a.href = url;
+                a.download = name;
+                a.rel = 'noopener';
+                a.style.display = 'none';
+
+                document.body.appendChild(a);
+                a.click();
+
+                setTimeout(function () {
+                    a.remove();
+                    URL.revokeObjectURL(url);
+                }, 10000);
+            }
+            
             /* ---------- Save PDF Only ---------- */
 
             async function saveReceipt() {
@@ -722,7 +751,7 @@
                     var FILE_NAME = getPdfFileName();
 
                     /* Download PDF */
-                    pdf.save(FILE_NAME + '.pdf');
+                    downloadBlob(pdf.output('blob'), FILE_NAME + '.pdf');
 
                 } finally {
 
