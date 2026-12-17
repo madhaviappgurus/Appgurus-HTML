@@ -3052,15 +3052,6 @@ RESPONSIVE
 }
 /* end */
 
-/* Case study Testimonial re-design CSS - 9/12/26 */
-/* .testimonial-slider .testimonials-details .client-video-main { position: relative; }
-.testimonial-slider .testimonials-details .client-video-main .client-f-video { position: absolute; inset: 0; background: rgba(0, 0, 0, .6); border-radius: 12px; }
-.testimonial-slider .testimonials-details .client-video-main img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
-.testimonial-slider .testimonials-details .client-video-main .img-mobile { display: none; }
-.testimonial-slider .testimonials-details .client-video-main .play-video { position: absolute; left: 0px; right: 0px; bottom: 0px; top: 0px; margin: auto; display: block; width: 75px; height: 75px; z-index: 2; } */
-
-
-
 .testimonials_slider_main .row .testimonials-details .client-video-main img.img-fluid{width:100%;height:100%;object-fit:cover;border-radius:12px;}
 
 /* ===== Banner video slider - 10/12/26 ===== */
@@ -3077,4 +3068,23 @@ RESPONSIVE
 .banner-video-slider .banner-video-slide{padding:0 6px;outline:none;}
 @media (max-width:991px){
 .christmasstar{width:9rem;left:-65px;top:-25px;}
+}
+
+.black-bg-overlay .trusted-companies .client-logo-wrap .client-logo img {opacity: 1;filter: none;transition: none;background: #fff;padding: 5px 15px;border-radius: 4px;min-height: 65px;object-fit: contain;max-height: 65px;max-width: 180px;}
+
+/* ===== Awards logo slider - 17/12/26 ===== */
+.tc-logos-row .slick-slide {
+  padding: 0 15px;         
+}
+.tc-logos-main {
+  width: 100%;
+  overflow: hidden;
+}
+.tc-logos-row .tc-logos img{
+	display: block;
+	max-width: 100%;
+	max-height: 100%;
+	width: auto;
+	height: auto;
+	object-fit: contain;
 }
