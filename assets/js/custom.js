@@ -1284,17 +1284,17 @@ $(function () {
 $('.tc-logos-row').slick({
     slidesToShow: 5,
     slidesToScroll: 1,
-    autoplay: false,
-    autoplaySpeed: 800,
+    autoplay: true,
+    autoplaySpeed: 900,
     touchThreshold: 100,
     touchMove: true,
-    speed: 600,
+    speed: 800,
     arrows: false,
     dots: false,
     infinite: true,
     // pauseOnHover: true,
     responsive: [
-      { breakpoint: 1200, settings: { slidesToShow: 4 } },
+      { breakpoint: 1500, settings: { slidesToShow: 4 } },
       { breakpoint: 992,  settings: { slidesToShow: 3 } },
       { breakpoint: 576,  settings: { slidesToShow: 2 } }
     ]
