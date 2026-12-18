@@ -1787,7 +1787,7 @@ ul.why-invest-points li{padding:8px 10px;font-size:13px;letter-spacing:0px;}
 
 .trusted-brand-row{display:flex;justify-content:center;align-items:center;gap: 100px;padding:30px 20px}
 .trusted-brand-row .trusted-brand{max-width: 200px;}
-.trusted-brand-wrap{padding:30px 20px;border: 1px solid rgba(255,255,255,0.25);border-radius: 20px;}
+.trusted-brand-wrap{padding: 30px 20px;border: 1px solid rgba(255,255,255,0.25);border-radius: 20px;}
 .trusted-brand-row .trusted-brand img{max-height:60px}
 
 
@@ -3091,14 +3091,7 @@ RESPONSIVE
 .black-bg-overlay .trusted-companies .clients-logo-inner::before{position:absolute;content:"";left:0;top:0;background:linear-gradient(to right,#000 10%,transparent 100%);z-index:2;height:100%;width:220px;}
 .black-bg-overlay .trusted-companies .client-logo-wrap .client-logo img{opacity:1;filter:none;min-height:65px;object-fit:contain;max-height:65px;max-width:180px;transition:none;background:rgb(255,255,255);padding:5px 15px;border-radius:4px;}
 @media (max-width:768px){
-    .black-bg-overlay .trusted-companies .clients-logo-inner::after,.black-bg-overlay .trusted-companies .clients-logo-inner::before{width:110px;}
-    .black-bg-overlay .trusted-companies .client-logo-wrap .client-logo{padding:20px 5px;}
-}
-@media (max-width:576px){
-    .black-bg-overlay .trusted-companies .clients-logo-inner::after,.black-bg-overlay .trusted-companies .clients-logo-inner::before{width:50px;}
-    .black-bg-overlay .trusted-companies .client-logo-wrap .client-logo img{min-height:66px;max-height:60px;max-width:140px;padding:5px 8px;}
-    .review-sec-main{padding-top:40px;}
-    .black-bg-overlay .trusted-companies .client-logo-wrap .client-logo{padding:0 5px;}
-    .trusted-brand-sec{padding-top:70px;}
-    .trusted-brand-wrap{border:0;padding:0;}
+    .black-bg-overlay .trusted-companies .clients-logo-inner::after{width:110px;}
+    .black-bg-overlay .trusted-companies .clients-logo-inner::before{width:110px;}
+    .black-bg-overlay .trusted-companies .client-logo-wrap .client-logo{padding:20px 10px;}
 }
