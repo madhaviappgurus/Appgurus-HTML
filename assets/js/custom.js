@@ -1283,16 +1283,19 @@ $(function () {
 // Awards logo slider - 17/12/26 
 $('.tc-logos-row').slick({
     slidesToShow: 5,
-    slidesToScroll: 1,
+    slidesToScroll: 5,
+    swipeToSlide: true,
     autoplay: true,
     autoplaySpeed: 900,
     touchThreshold: 100,
     touchMove: true,
+    draggable: true,
+    swipe: true,
     speed: 800,
     arrows: false,
     dots: false,
     infinite: true,
-    // pauseOnHover: true,
+    pauseOnHover: true,
     responsive: [
       { breakpoint: 1500, settings: { slidesToShow: 4 } },
       { breakpoint: 992,  settings: { slidesToShow: 3 } },
