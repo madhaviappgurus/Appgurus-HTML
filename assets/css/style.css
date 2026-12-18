@@ -1779,8 +1779,8 @@ ul.why-invest-points li{padding:8px 10px;font-size:13px;letter-spacing:0px;}
 .iot-banner-sec .banner-text-wrap .text-img-iot{position:absolute;top:0px;max-width:545px;left:0px;z-index:-1;}
 .iot-banner-sec h1.banner-heading{font-size:84px;max-width:94%;font-size:clamp(1.5rem,4vw,5rem);}
 .iot-banner-sec .banner-text > p{font-size:18px;max-width:627px;margin-bottom:64px;}
-.trusted-brand-wrap{text-align:center;position:relative;}
-.trusted-brand-wrap h3{font-size:24px;color:#B9B9B9;margin-top:-49px;margin-bottom: 20px;}
+.trusted-brand-wrap{position:relative;}
+.trusted-brand-wrap h3{font-size:24px;color:#B9B9B9;margin-top:-49px;margin-bottom: 20px;text-align: center;}
 .trusted-brand-sec{padding-top:60px;}
 
 .trusted-brand img {filter: invert(99%) sepia(99%) saturate(2%) hue-rotate(226deg) brightness(106%) contrast(100%); }
