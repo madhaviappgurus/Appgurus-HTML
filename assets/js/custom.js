@@ -1306,7 +1306,7 @@ $logoSlider.slick({
     variableWidth: true,
     // slidesToScroll: 5,
     swipeToSlide: true,
-    autoplay: false,
+    autoplay: true,
     autoplaySpeed: 900,
     touchThreshold: 100,
     touchMove: true,
