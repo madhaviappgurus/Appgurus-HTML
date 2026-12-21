@@ -1281,11 +1281,32 @@ $(function () {
 });
 
 // Awards logo slider - 17/12/26 
-$('.tc-logos-row').slick({
-    slidesToShow: 5,
-    slidesToScroll: 5,
+var $logoSlider = $('.tc-logos-row');
+$logoSlider.slick({
+    // slidesToShow: 5,
+    // // slidesToScroll: 5,
+    // variableWidth: true,
+    // swipeToSlide: true,
+    // autoplay: true,
+    // cssEase: 'linear',
+    // infinite: true,
+    // autoplaySpeed: 0,
+    // touchThreshold: 10,
+    // // touchMove: true,
+    // // draggable: true,
+    // // swipe: true,
+    // speed: 6000,
+    // arrows: false,
+    // dots: false,
+    // pauseOnHover: true,
+    // pauseOnFocus: true,
+
+    /* old */
+    // slidesToShow: 5,
+    variableWidth: true,
+    // slidesToScroll: 5,
     swipeToSlide: true,
-    autoplay: true,
+    autoplay: false,
     autoplaySpeed: 900,
     touchThreshold: 100,
     touchMove: true,
@@ -1296,9 +1317,23 @@ $('.tc-logos-row').slick({
     dots: false,
     infinite: true,
     pauseOnHover: true,
+    
     responsive: [
       { breakpoint: 1500, settings: { slidesToShow: 4 } },
       { breakpoint: 992,  settings: { slidesToShow: 3 } },
       { breakpoint: 576,  settings: { slidesToShow: 2 } }
     ]
 });
+// Pause on hover
+$logoSlider.on('mouseenter', function () {
+    $(this).slick('slickPause');
+});
+
+// Resume on mouse leave
+$logoSlider.on('mouseleave', function () {
+    $(this).slick('slickPlay');
+});
+
+
+
+

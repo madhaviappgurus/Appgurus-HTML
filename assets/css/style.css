@@ -3072,19 +3072,47 @@ RESPONSIVE
 .black-bg-overlay .trusted-companies .client-logo-wrap .client-logo img {opacity: 1;filter: none;transition: none;background: #fff;padding: 5px 15px;border-radius: 4px;min-height: 65px;object-fit: contain;max-height: 65px;max-width: 180px;}
 
 /* ===== Awards logo slider - 17/12/26 ===== */
-.tc-logos-row .slick-slide { padding: 0 15px; }
+.tc-logos { padding: 0 15px; max-width: 320px; width: 100%;}
+.tc-logos-row{  overflow: hidden; cursor: grab; user-select: none;}
 .tc-logos-main { width: 100%; overflow: hidden; }
-.tc-logos-row .tc-logos img { display: block; aspect-ratio: 275/140; max-height: 140px; object-fit: contain; text-align: center; margin: 0 auto; }
+.tc-logos img { display: block; aspect-ratio: 220/101; max-height: 101px; object-fit: contain; text-align: center; margin: 0 auto 8px; }
 .ts-logos-text span { display: block; text-align: center; font-weight: 700; font-size: 20px; color: #111; transition: all .3s ease; -webkit-transition: all .3s ease; -moz-transition: all .3s ease; -ms-transition: all .3s ease; -o-transition: all .3s ease; }
 .tc-logos:hover .ts-logos-text span { color: #5F6368; }
+.achievements-logo-inner.whitelogos .ts-logos-text span, .achievements-logo-inner.whitelogos .tc-logos:hover .ts-logos-text span{color: #fff;}
+.achievements-wrap .achievements-logo-inner{max-width:max-content;}
+.achievements-logo-inner{align-items: start; gap: 70px 0;}
+.ts-tab-content .tc-logos{max-width: 300px;}
+.whitelogos .tc-logos {max-width: 340px;}
+
+@media (max-width:1900px) {
+	.ts-tab-content .ts-logos-text span {font-size: 18px;}
+	.ts-tab-content .tc-logos img {max-height: 80px;}
+	.ts-tab-content .tc-logos {max-width: 260px;}
+}
 @media (max-width:1599px) {
-    .ts-logos-text span { font-size: 16px; }
+    .ts-logos-text span, .ts-tab-content .ts-logos-text span { font-size: 16px; }
+	.achievements-wrap .achievements-logo-inner{ gap: 50px 0;}
+	.tc-logos, .whitelogos .tc-logos {max-width: 260px;}	
+	.tc-logos img {max-height: 80px;}
+	
 }
 @media (max-width:1199px) {
     .ts-logos-text span { font-size: 14px; }
+	.tc-logos {max-width: 220px;}
+	.whitelogos .tc-logos {max-width: 230px;}	
 }
+@media (max-width:991px) {
+	.tc-logos {max-width: 260px;}
+}
+@media (max-width:575px) {
+    .ts-logos-text span { font-size: 13px; }
+	.tc-logos, .whitelogos .tc-logos {max-width: 200px;}
+	.tc-logos img {max-height: 70px;}
+}
+/* end */
 
 
+/* ===== Iot page - 21/12/26 ===== */
 .black-bg-overlay .trusted-companies .client-logo-wrap .client-logo img{opacity:1;filter:none;transition:none;background:#fff;padding:5px 15px;border-radius:4px;min-height:55px;object-fit:contain;}
 .black-bg-overlay .trusted-companies .clients-logo-inner::after{position:absolute;content:"";right:0;top:0;background:linear-gradient(to left,#000 20%,transparent 100%);z-index:2;height:100%;width:220px;}
 .black-bg-overlay .trusted-companies .clients-logo-inner::before{position:absolute;content:"";left:0;top:0;background:linear-gradient(to right,#000 20%,transparent 100%);z-index:2;height:100%;width:220px;}
@@ -3101,25 +3129,11 @@ RESPONSIVE
     .trusted-brand-sec{padding-top:40px;}
     .trusted-brand-wrap{border:0;padding:0;}
 }
+/* end */
 
-.portfolio-p-col .portfolio_img_link {
-    animation: placeHolderShimmer 1.5s linear infinite;
-    animation-fill-mode: forwards;
-    background: linear-gradient(
-        135deg,
-        #bbbbbb 8%,
-        #dcdcdc 38%,
-        #bbbbbb 54%
-    );
-    background-size: 200% 200%;
-    border-radius: 50px;
-}
-
+/* ===== Our work page - 21/12/26 ===== */
+.portfolio-p-col .portfolio_img_link { animation: placeHolderShimmer 1.5s linear infinite; animation-fill-mode: forwards; background: linear-gradient(135deg, #bbbbbb 8%, #dcdcdc 38%, #bbbbbb 54%); background-size: 200% 200%; border-radius: 50px; }
 @keyframes placeHolderShimmer {
-    100% {
-        background-position: 0% 0%;
-    }
-    0% {
-        background-position: 100% 100%;
-    }
+    100% { background-position: 0% 0%; }
+    0% { background-position: 100% 100%; }
 }

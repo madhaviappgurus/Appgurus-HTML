@@ -150,7 +150,7 @@
 .wireframe-slider.wireframe .wireframe-bottom p.wb-title{color:#000;}
 
 .cs-achievements-sec .container .clients-logo-inner .client-logo-wrap{width:calc(33.33% - 30px);margin:0;}
-.cs-achievements-sec .clients-logo-main .clients-logo-inner{justify-content:start;gap:40px;}
+/* .cs-achievements-sec .clients-logo-main .clients-logo-inner{justify-content:start;gap:40px;} */
 .cs-achievements-sec .clients-logo-main .clients-logo-inner .client-logo img{max-width:240px; width:100%; }
 
 
@@ -285,7 +285,7 @@
 .cs-achievements-sec .section-title h2{font-size:28px;line-height:36px;margin-bottom:35px;text-align:center;}
 .cs-achievements-sec .padding-tb{padding-top:30px;padding-bottom:30px;}
 .cs-achievements-sec .section-title h2 br{display:none;}
-.cs-achievements-sec .clients-logo-main .clients-logo-inner{justify-content:center;}
+/* .cs-achievements-sec .clients-logo-main .clients-logo-inner{justify-content:center;} */
 
 .testimonial-sec.padding-tb .testimonial-main .testimonial-inner{flex-direction:column;}
 .testimonial-sec.padding-tb .testimonial-main .testimonial-inner .testimonial-img,.testimonial-sec.padding-tb .testimonial-main .testimonial-inner .testimonial-content{width:100%;}
