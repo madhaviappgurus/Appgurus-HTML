@@ -3094,12 +3094,13 @@ RESPONSIVE
 	.achievements-wrap .achievements-logo-inner{ gap: 50px 0;}
 	.tc-logos, .whitelogos .tc-logos {max-width: 260px;}	
 	.tc-logos img {max-height: 80px;}
-	
+	.ts-tab-content .tc-logos {max-width: 240px;}
 }
 @media (max-width:1199px) {
     .ts-logos-text span { font-size: 14px; }
 	.tc-logos {max-width: 220px;}
 	.whitelogos .tc-logos {max-width: 230px;}	
+	.ts-tab-content .tc-logos {max-width: 190px;}
 }
 @media (max-width:991px) {
 	.tc-logos {max-width: 260px;}
